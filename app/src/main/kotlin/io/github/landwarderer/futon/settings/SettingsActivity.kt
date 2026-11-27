@@ -31,6 +31,7 @@ import io.github.landwarderer.futon.core.util.ext.textAndVisible
 import io.github.landwarderer.futon.databinding.ActivitySettingsBinding
 import io.github.landwarderer.futon.main.ui.owners.AppBarOwner
 import io.github.landwarderer.futon.settings.about.AboutSettingsFragment
+import io.github.landwarderer.futon.settings.ai.AiSettingsFragment
 import io.github.landwarderer.futon.settings.discord.DiscordSettingsFragment
 import io.github.landwarderer.futon.settings.search.SettingsItem
 import io.github.landwarderer.futon.settings.search.SettingsSearchFragment
@@ -151,6 +152,7 @@ class SettingsActivity :
 			AppRouter.ACTION_PERIODIC_BACKUP -> PeriodicalBackupSettingsFragment()
 			AppRouter.ACTION_SOURCES -> SourcesSettingsFragment()
 			AppRouter.ACTION_MANAGE_DISCORD -> DiscordSettingsFragment()
+			AppRouter.ACTION_MANAGE_AI -> AiSettingsFragment()
 			AppRouter.ACTION_PROXY -> ProxySettingsFragment()
 			AppRouter.ACTION_MANAGE_DOWNLOADS -> DownloadsSettingsFragment()
 			AppRouter.ACTION_SOURCE -> SourceSettingsFragment.newInstance(

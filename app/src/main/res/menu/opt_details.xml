@@ -4,6 +4,13 @@
 	xmlns:app="http://schemas.android.com/apk/res-auto">
 
 	<item
+		android:id="@+id/action_ai_recap"
+		android:icon="@drawable/ic_ai_sparkles"
+		android:orderInCategory="12"
+		android:title="@string/ai_story_recap"
+		app:showAsAction="ifRoom" />
+
+	<item
 		android:id="@+id/action_share"
 		android:icon="?actionModeShareDrawable"
 		android:orderInCategory="15"

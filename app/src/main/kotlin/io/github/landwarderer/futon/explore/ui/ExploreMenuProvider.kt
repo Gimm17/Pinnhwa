@@ -20,6 +20,11 @@ class ExploreMenuProvider(
 
 	override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
 		return when (menuItem.itemId) {
+			R.id.action_ai_vibe -> {
+				router.openAiVibeDiscovery()
+				true
+			}
+
 			R.id.action_manage -> {
 				router.openSourcesSettings()
 				true

@@ -41,6 +41,8 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import io.github.landwarderer.futon.R
+import io.github.landwarderer.futon.ai.domain.AiNotConfiguredException
+import io.github.landwarderer.futon.ai.domain.PageTranslationResult
 import io.github.landwarderer.futon.core.exceptions.resolve.DialogErrorObserver
 import io.github.landwarderer.futon.core.exceptions.resolve.SnackbarErrorObserver
 import io.github.landwarderer.futon.core.nav.AppRouter
@@ -84,7 +86,8 @@ class ReaderActivity :
     IdlingDetector.Callback,
     ZoomControl.ZoomControlListener,
     View.OnClickListener,
-    ScrollTimerControlView.OnVisibilityChangeListener {
+    ScrollTimerControlView.OnVisibilityChangeListener,
+    ReaderTranslationOverlayView.Callback {
 
     @Inject
     lateinit var settings: AppSettings
@@ -136,6 +139,7 @@ class ReaderActivity :
         controlDelegate = ReaderControlDelegate(resources, settings, tapGridSettings, this)
         viewBinding.zoomControl.listener = this
         viewBinding.actionsView.listener = this
+        viewBinding.translationOverlay.callback = this
         viewBinding.buttonTimer?.setOnClickListener(this)
         idlingDetector.bindToLifecycle(this)
         screenOrientationHelper.applySettings()
@@ -201,7 +205,32 @@ class ReaderActivity :
         viewModel.isZoomControlsEnabled.observe(this) {
             viewBinding.zoomControl.isVisible = it
         }
-        addMenuProvider(ReaderMenuProvider(viewModel))
+        viewModel.translationState.observe(this) { state ->
+            when {
+                !state.isOverlayVisible -> viewBinding.translationOverlay.clearOverlay()
+                state.isLoading -> viewBinding.translationOverlay.showLoading()
+                state.result != null -> viewBinding.translationOverlay.showResult(state.result, state.imageDimensions)
+            }
+        }
+        viewModel.onTranslationEmpty.observeEvent(this) {
+            Snackbar.make(viewBinding.container, R.string.ai_no_bubbles_found, Snackbar.LENGTH_SHORT)
+                .setAnchorView(viewBinding.toolbarDocked)
+                .show()
+        }
+        viewModel.onTranslationError.observeEvent(this) { error ->
+            val sb = Snackbar.make(
+                viewBinding.container,
+                error.message ?: error.javaClass.simpleName,
+                Snackbar.LENGTH_LONG,
+            ).setAnchorView(viewBinding.toolbarDocked)
+            if (error is AiNotConfiguredException) {
+                sb.setAction(R.string.ai_configure_action) {
+                    router.openAiSettings()
+                }
+            }
+            sb.show()
+        }
+        addMenuProvider(ReaderMenuProvider(viewModel, router))
 
         observeWindowLayout()
 
@@ -225,6 +254,11 @@ class ReaderActivity :
             scrollTimer.onUserInteraction()
         }
         idlingDetector.onUserInteraction()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.onResume()
     }
 
     override fun onPause() {
@@ -428,6 +462,7 @@ class ReaderActivity :
         viewBinding.infoBar.updatePadding(
             top = systemBars.top,
         )
+        viewBinding.translationOverlay.setTopOffset(systemBars.top)
         val innerInsets = Insets.of(
             systemBars.left,
             if (viewBinding.appbarTop.isVisible) viewBinding.appbarTop.height else systemBars.top,
@@ -472,6 +507,40 @@ class ReaderActivity :
 
     override fun onSavePageClick() {
         viewModel.saveCurrentPage(pageSaveHelper)
+    }
+
+    override fun onAiTranslateClick() {
+        val currentState = viewModel.translationState.value
+        if (currentState.isOverlayVisible && !currentState.isLoading) {
+            viewModel.hideTranslationOverlay()
+            return
+        }
+        val container = viewBinding.container
+        val w = container.width
+        val h = container.height
+        if (w > 0 && h > 0) {
+            val captured = runCatching {
+                android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888).also { bmp ->
+                    val canvas = android.graphics.Canvas(bmp)
+                    container.draw(canvas)
+                }
+            }.getOrNull()
+            if (captured != null) {
+                viewModel.translateViewport(captured, w to h, forceRefresh = false)
+                return
+            }
+        }
+        viewModel.translateCurrentPage(forceRefresh = false)
+    }
+
+    override fun onOpenTranscript(result: PageTranslationResult) {
+        if (supportFragmentManager.findFragmentByTag(AiTranscriptBottomSheet.TAG) == null) {
+            AiTranscriptBottomSheet().show(supportFragmentManager, AiTranscriptBottomSheet.TAG)
+        }
+    }
+
+    override fun onHideTranslationOverlay() {
+        viewModel.hideTranslationOverlay()
     }
 
     override fun onScrollTimerClick(isLongClick: Boolean) {

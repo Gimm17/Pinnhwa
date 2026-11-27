@@ -7,6 +7,9 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import androidx.room.migration.Migration
+import io.github.landwarderer.futon.ai.data.db.AiCacheDao
+import io.github.landwarderer.futon.ai.data.db.AiMangaRecapEntity
+import io.github.landwarderer.futon.ai.data.db.AiPageTranslationEntity
 import io.github.landwarderer.futon.bookmarks.data.BookmarkEntity
 import io.github.landwarderer.futon.bookmarks.data.BookmarksDao
 import io.github.landwarderer.futon.core.db.converters.DataConverters
@@ -48,6 +51,7 @@ import io.github.landwarderer.futon.core.db.migrations.Migration28To29
 import io.github.landwarderer.futon.core.db.migrations.Migration29To30
 import io.github.landwarderer.futon.core.db.migrations.Migration2To3
 import io.github.landwarderer.futon.core.db.migrations.Migration30To31
+import io.github.landwarderer.futon.core.db.migrations.Migration31To32
 import io.github.landwarderer.futon.core.db.migrations.Migration3To4
 import io.github.landwarderer.futon.core.db.migrations.Migration4To5
 import io.github.landwarderer.futon.core.db.migrations.Migration5To6
@@ -72,6 +76,8 @@ import io.github.landwarderer.futon.local.data.index.LocalMangaIndexDao
 import io.github.landwarderer.futon.local.data.index.LocalMangaIndexEntity
 import io.github.landwarderer.futon.scrobbling.common.data.ScrobblingDao
 import io.github.landwarderer.futon.scrobbling.common.data.ScrobblingEntity
+import io.github.landwarderer.futon.stats.data.AchievementEntity
+import io.github.landwarderer.futon.stats.data.AchievementsDao
 import io.github.landwarderer.futon.stats.data.StatsDao
 import io.github.landwarderer.futon.stats.data.StatsEntity
 import io.github.landwarderer.futon.suggestions.data.SuggestionDao
@@ -84,7 +90,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-const val DATABASE_VERSION = 31
+const val DATABASE_VERSION = 32
 
 @Database(
 	entities = [
@@ -93,6 +99,7 @@ const val DATABASE_VERSION = 31
 		TrackLogEntity::class, SuggestionEntity::class, BookmarkEntity::class, ScrobblingEntity::class,
 		MangaSourceEntity::class, StatsEntity::class, LocalMangaIndexEntity::class, ExternalExtensionRepoEntity::class,
 		DownloadQueueEntity::class, SmartDownloadEntity::class, SourcePresetEntity::class,
+		AiPageTranslationEntity::class, AiMangaRecapEntity::class, AchievementEntity::class,
 	],
 	version = DATABASE_VERSION,
 )
@@ -136,6 +143,10 @@ abstract class MangaDatabase : RoomDatabase() {
 	abstract fun getSmartDownloadDao(): SmartDownloadDao
 
 	abstract fun getSourcePresetsDao(): SourcePresetsDao
+
+	abstract fun getAiCacheDao(): AiCacheDao
+
+	abstract fun getAchievementsDao(): AchievementsDao
 }
 
 fun getDatabaseMigrations(context: Context): Array<Migration> = arrayOf(
@@ -170,6 +181,7 @@ fun getDatabaseMigrations(context: Context): Array<Migration> = arrayOf(
 	Migration28To29(),
 	Migration29To30(),
 	Migration30To31(),
+	Migration31To32(),
 )
 
 fun MangaDatabase(context: Context): MangaDatabase = Room

@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+
+	<com.google.android.material.appbar.AppBarLayout
+		android:id="@+id/appbar"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:fitsSystemWindows="false">
+
+		<com.google.android.material.appbar.MaterialToolbar
+			android:id="@id/toolbar"
+			android:layout_width="match_parent"
+			android:layout_height="?attr/actionBarSize"
+			app:title="@string/ai_vibe_discovery" />
+
+		<com.google.android.material.progressindicator.LinearProgressIndicator
+			android:id="@+id/progressBar"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:indeterminate="true"
+			android:visibility="gone"
+			tools:visibility="visible" />
+
+	</com.google.android.material.appbar.AppBarLayout>
+
+	<androidx.core.widget.NestedScrollView
+		android:id="@+id/scrollView"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:padding="16dp">
+
+			<TextView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="@string/ai_vibe_subtitle"
+				android:textAppearance="?attr/textAppearanceBodyMedium"
+				android:textColor="?android:attr/textColorSecondary" />
+
+			<com.google.android.material.textfield.TextInputLayout
+				android:id="@+id/inputLayout_prompt"
+				style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="12dp">
+
+				<com.google.android.material.textfield.TextInputEditText
+					android:id="@+id/editText_prompt"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:hint="@string/ai_vibe_prompt_hint"
+					android:inputType="textMultiLine|textCapSentences"
+					android:maxLines="4"
+					android:minLines="2" />
+
+			</com.google.android.material.textfield.TextInputLayout>
+
+			<HorizontalScrollView
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="10dp"
+				android:scrollbars="none">
+
+				<com.google.android.material.chip.ChipGroup
+					android:id="@+id/chipGroup_presets"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					app:singleLine="true">
+
+					<com.google.android.material.chip.Chip
+						android:id="@+id/chip_regression"
+						style="@style/Widget.Material3.Chip.Assist"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/ai_vibe_chip_regression" />
+
+					<com.google.android.material.chip.Chip
+						android:id="@+id/chip_murim"
+						style="@style/Widget.Material3.Chip.Assist"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/ai_vibe_chip_murim" />
+
+					<com.google.android.material.chip.Chip
+						android:id="@+id/chip_villainess"
+						style="@style/Widget.Material3.Chip.Assist"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/ai_vibe_chip_villainess" />
+
+					<com.google.android.material.chip.Chip
+						android:id="@+id/chip_psychological"
+						style="@style/Widget.Material3.Chip.Assist"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/ai_vibe_chip_psychological" />
+
+					<com.google.android.material.chip.Chip
+						android:id="@+id/chip_dark_fantasy"
+						style="@style/Widget.Material3.Chip.Assist"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="@string/ai_vibe_chip_dark_fantasy" />
+
+				</com.google.android.material.chip.ChipGroup>
+
+			</HorizontalScrollView>
+
+			<LinearLayout
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="12dp"
+				android:orientation="horizontal">
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/button_find"
+					style="@style/Widget.Material3.Button"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginEnd="6dp"
+					android:layout_weight="1"
+					android:text="@string/ai_vibe_find_button"
+					app:icon="@drawable/ic_ai_sparkles" />
+
+				<com.google.android.material.button.MaterialButton
+					android:id="@+id/button_match_taste"
+					style="@style/Widget.Material3.Button.TonalButton"
+					android:layout_width="0dp"
+					android:layout_height="wrap_content"
+					android:layout_marginStart="6dp"
+					android:layout_weight="1"
+					android:text="@string/ai_vibe_from_favorites_button" />
+
+			</LinearLayout>
+
+			<com.google.android.material.card.MaterialCardView
+				android:id="@+id/card_error"
+				style="@style/Widget.Material3.CardView.Outlined"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="14dp"
+				android:visibility="gone"
+				app:cardCornerRadius="14dp"
+				app:contentPadding="14dp">
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:orientation="vertical">
+
+					<TextView
+						android:id="@+id/textView_error"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:textAppearance="?attr/textAppearanceBodyMedium"
+						android:textColor="?attr/colorError" />
+
+					<com.google.android.material.button.MaterialButton
+						android:id="@+id/button_configure_ai"
+						style="@style/Widget.Material3.Button.TonalButton"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="8dp"
+						android:text="@string/ai_configure_action"
+						android:visibility="gone" />
+
+				</LinearLayout>
+
+			</com.google.android.material.card.MaterialCardView>
+
+			<LinearLayout
+				android:id="@+id/container_results"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="16dp"
+				android:orientation="vertical" />
+
+		</LinearLayout>
+
+	</androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

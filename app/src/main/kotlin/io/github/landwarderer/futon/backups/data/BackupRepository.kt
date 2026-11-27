@@ -291,6 +291,7 @@ class BackupRepository @Inject constructor(
         map.remove(AppSettings.KEY_PROXY_PASSWORD)
         map.remove(AppSettings.KEY_PROXY_LOGIN)
         map.remove(AppSettings.KEY_INCOGNITO_MODE)
+        map.remove(AppSettings.KEY_AI_API_KEY)
         return JSONObject(map).toString()
     }
 

@@ -3,6 +3,10 @@
 	xmlns:android="http://schemas.android.com/apk/res/android">
 
 	<item
+		android:id="@+id/action_ai_vibe"
+		android:title="@string/ai_vibe_discovery" />
+
+	<item
 		android:id="@+id/action_presets"
 		android:title="@string/source_presets" />
 

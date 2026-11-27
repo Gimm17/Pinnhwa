@@ -8,6 +8,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.landwarderer.futon.R
+import io.github.landwarderer.futon.ai.domain.AiTranslatePageUseCase
+import io.github.landwarderer.futon.ai.domain.PageTranslationResult
 import io.github.landwarderer.futon.bookmarks.domain.Bookmark
 import io.github.landwarderer.futon.bookmarks.domain.BookmarksRepository
 import io.github.landwarderer.futon.core.exceptions.CloudFlareProtectedException
@@ -122,6 +124,7 @@ class ReaderViewModel @Inject constructor(
     addUnreadToQueueUseCase: io.github.landwarderer.futon.download.domain.usecase.AddUnreadToQueueUseCase,
     workManager: androidx.work.WorkManager,
     readerSettingsProducerFactory: ReaderSettings.Producer.Factory,
+    private val aiTranslatePageUseCase: AiTranslatePageUseCase,
 ) : ChaptersPagesViewModel(
     settings = settings,
     interactor = interactor,
@@ -140,6 +143,20 @@ class ReaderViewModel @Inject constructor(
     private var pageSaveJob: Job? = null
     private var bookmarkJob: Job? = null
     private var stateChangeJob: Job? = null
+    private var translateJob: Job? = null
+    private var lastViewportJpeg: ByteArray? = null
+    private var lastViewportDims: Pair<Int, Int>? = null
+
+    data class ReaderTranslationUiState(
+        val isOverlayVisible: Boolean = false,
+        val isLoading: Boolean = false,
+        val result: PageTranslationResult? = null,
+        val imageDimensions: Pair<Int, Int>? = null,
+    )
+
+    val translationState = MutableStateFlow(ReaderTranslationUiState())
+    val onTranslationError = MutableEventFlow<Throwable>()
+    val onTranslationEmpty = MutableEventFlow<Unit>()
 
     init {
         mangaDetails.value = intent.manga?.let { MangaDetails(it) }
@@ -245,19 +262,25 @@ class ReaderViewModel @Inject constructor(
         loadImpl()
     }
 
+    fun onResume() {
+        if (isIncognitoMode.value == false) {
+            val manga = getMangaOrNull()
+            val state = uiState.value
+            if (manga != null && state != null) {
+                discordRpc.updateRpc(manga, state)
+            }
+        }
+    }
+
     fun onPause() {
         getMangaOrNull()?.let {
             statsCollector.onPause(it.id)
         }
     }
 
-    fun onStop() {
-        discordRpc.clearRpc()
-    }
+    fun onStop() = Unit
 
-    fun onIdle() {
-        discordRpc.setIdle()
-    }
+    fun onIdle() = Unit
 
     fun switchMode(newMode: ReaderMode) {
         launchJob {
@@ -322,6 +345,139 @@ class ReaderViewModel @Inject constructor(
         }?.toMangaPage()
     }
 
+    fun hideTranslationOverlay() {
+        translateJob?.cancel()
+        translationState.value = ReaderTranslationUiState()
+    }
+
+    fun translateViewport(
+        bitmap: android.graphics.Bitmap,
+        viewportDims: Pair<Int, Int>,
+        forceRefresh: Boolean = false,
+    ) {
+        val prevJob = translateJob
+        translateJob = launchJob(Dispatchers.IO) {
+            try {
+                prevJob?.cancelAndJoin()
+                val state = readingState.value
+                val currentPage = getCurrentPage()
+                val mangaId = manga.value?.id ?: 0L
+                val chapterId = state?.chapterId ?: 0L
+                val pageId = currentPage?.id ?: 0L
+                val pageUrl = currentPage?.url.orEmpty()
+                translationState.value = ReaderTranslationUiState(isOverlayVisible = true, isLoading = true)
+                val jpegBytes = kotlinx.coroutines.withContext(Dispatchers.Default) {
+                    aiTranslatePageUseCase.encodeViewportBitmap(bitmap)
+                }
+                lastViewportJpeg = jpegBytes
+                lastViewportDims = viewportDims
+                runTranslationJpeg(mangaId, chapterId, pageId, pageUrl, jpegBytes, viewportDims, forceRefresh)
+            } finally {
+                if (!bitmap.isRecycled) {
+                    bitmap.recycle()
+                }
+            }
+        }
+    }
+
+    fun retranslateCurrentOverlay() {
+        val jpeg = lastViewportJpeg
+        val dims = lastViewportDims
+        if (jpeg != null && dims != null) {
+            val prevJob = translateJob
+            translateJob = launchJob(Dispatchers.IO) {
+                prevJob?.cancelAndJoin()
+                val state = readingState.value
+                val currentPage = getCurrentPage()
+                val mangaId = manga.value?.id ?: 0L
+                val chapterId = state?.chapterId ?: 0L
+                val pageId = currentPage?.id ?: 0L
+                val pageUrl = currentPage?.url.orEmpty()
+                translationState.value = ReaderTranslationUiState(isOverlayVisible = true, isLoading = true)
+                runTranslationJpeg(mangaId, chapterId, pageId, pageUrl, jpeg, dims, forceRefresh = true)
+            }
+        } else {
+            translateCurrentPage(forceRefresh = true)
+        }
+    }
+
+    private suspend fun runTranslationJpeg(
+        mangaId: Long,
+        chapterId: Long,
+        pageId: Long,
+        pageUrl: String,
+        jpegBytes: ByteArray,
+        viewportDims: Pair<Int, Int>,
+        forceRefresh: Boolean,
+    ) {
+        runCatchingCancellable {
+            aiTranslatePageUseCase.translateJpegBytes(
+                mangaId = mangaId,
+                chapterId = chapterId,
+                pageId = pageId,
+                pageUrl = pageUrl,
+                jpegBytes = jpegBytes,
+                forceRefresh = forceRefresh,
+            )
+        }.onSuccess { result ->
+            if (result.bubbles.isEmpty()) {
+                translationState.value = ReaderTranslationUiState()
+                onTranslationEmpty.call(Unit)
+            } else {
+                translationState.value = ReaderTranslationUiState(
+                    isOverlayVisible = true,
+                    isLoading = false,
+                    result = result,
+                    imageDimensions = viewportDims,
+                )
+            }
+        }.onFailure { error ->
+            translationState.value = ReaderTranslationUiState()
+            onTranslationError.call(error)
+        }
+    }
+
+    fun translateCurrentPage(forceRefresh: Boolean = false) {
+        val prevJob = translateJob
+        translateJob = launchJob(Dispatchers.IO) {
+            prevJob?.cancelAndJoin()
+            val state = readingState.value ?: return@launchJob
+            val currentPage = getCurrentPage() ?: return@launchJob
+            val mangaId = manga.value?.id ?: 0L
+            translationState.value = ReaderTranslationUiState(isOverlayVisible = true, isLoading = true)
+            runCatchingCancellable {
+                val uri = pageLoader.loadPage(currentPage, force = false)
+                val pageUrl = runCatchingCancellable { pageLoader.getPageUrl(currentPage) }
+                    .getOrDefault(currentPage.url)
+                val dims = aiTranslatePageUseCase.readImageDimensions(uri)
+                val result = aiTranslatePageUseCase.translatePage(
+                    mangaId = mangaId,
+                    chapterId = state.chapterId,
+                    pageId = currentPage.id,
+                    pageUrl = pageUrl,
+                    imageUri = uri,
+                    forceRefresh = forceRefresh,
+                )
+                result to dims
+            }.onSuccess { (result, dims) ->
+                if (result.bubbles.isEmpty()) {
+                    translationState.value = ReaderTranslationUiState()
+                    onTranslationEmpty.call(Unit)
+                } else {
+                    translationState.value = ReaderTranslationUiState(
+                        isOverlayVisible = true,
+                        isLoading = false,
+                        result = result,
+                        imageDimensions = dims,
+                    )
+                }
+            }.onFailure { error ->
+                translationState.value = ReaderTranslationUiState()
+                onTranslationError.call(error)
+            }
+        }
+    }
+
     fun switchChapter(id: Long, page: Int) {
         val prevJob = loadingJob
         loadingJob = launchLoadingJob(Dispatchers.IO) {
@@ -384,11 +540,29 @@ class ReaderViewModel @Inject constructor(
             val centerPos = (lowerPos + upperPos) / 2
             pages.getOrNull(centerPos)?.let { page ->
                 val oldChapterId = readingState.value?.chapterId
+                val oldPage = readingState.value?.page
                 readingState.update { cs ->
                     cs?.copy(chapterId = page.chapterId, page = page.index)
                 }
                 if (oldChapterId != null && oldChapterId != page.chapterId) {
                     saveCurrentState()
+                }
+                if (translationState.value.isOverlayVisible && (oldChapterId != page.chapterId || oldPage != page.index)) {
+                    val cached = aiTranslatePageUseCase.getCachedTranslation(page.id)
+                    if (cached != null) {
+                        val dims = runCatchingCancellable {
+                            val uri = pageLoader.loadPage(page.toMangaPage(), force = false)
+                            aiTranslatePageUseCase.readImageDimensions(uri)
+                        }.getOrNull()
+                        translationState.value = ReaderTranslationUiState(
+                            isOverlayVisible = true,
+                            isLoading = false,
+                            result = cached,
+                            imageDimensions = dims,
+                        )
+                    } else {
+                        translationState.value = ReaderTranslationUiState()
+                    }
                 }
             }
             notifyStateChanged()

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	android:padding="20dp">
+
+	<TextView
+		android:id="@+id/textView_title"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:ellipsize="end"
+		android:maxLines="2"
+		android:text="@string/ai_story_recap"
+		android:textAppearance="?attr/textAppearanceTitleLarge"
+		android:textStyle="bold" />
+
+	<TextView
+		android:id="@+id/textView_subtitle"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="4dp"
+		android:textAppearance="?attr/textAppearanceBodySmall"
+		android:textColor="?android:attr/textColorSecondary"
+		tools:text="Anti-spoiler recap up to Chapter 42 · Live" />
+
+	<LinearLayout
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="10dp"
+		android:gravity="center_vertical"
+		android:orientation="horizontal">
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/button_language"
+			style="@style/Widget.Material3.Button.TonalButton"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:layout_marginEnd="6dp"
+			android:layout_weight="1"
+			android:ellipsize="end"
+			android:maxLines="1"
+			tools:text="Lang: Bahasa Indonesia" />
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/button_refresh"
+			style="@style/Widget.Material3.Button.OutlinedButton"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="@string/ai_recap_refresh"
+			app:icon="@drawable/ic_ai_sparkles" />
+
+	</LinearLayout>
+
+	<com.google.android.material.progressindicator.LinearProgressIndicator
+		android:id="@+id/progressBar"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="12dp"
+		android:indeterminate="true"
+		android:visibility="gone"
+		tools:visibility="visible" />
+
+	<TextView
+		android:id="@+id/textView_error"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="12dp"
+		android:textAppearance="?attr/textAppearanceBodyMedium"
+		android:textColor="?attr/colorError"
+		android:visibility="gone"
+		tools:text="Pinnwha AI is disabled" />
+
+	<com.google.android.material.button.MaterialButton
+		android:id="@+id/button_configure_ai"
+		style="@style/Widget.Material3.Button.TonalButton"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="8dp"
+		android:text="@string/ai_configure_action"
+		android:visibility="gone" />
+
+	<androidx.core.widget.NestedScrollView
+		android:id="@+id/scrollView"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="14dp"
+		android:maxHeight="480dp">
+
+		<LinearLayout
+			android:id="@+id/container_content"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:visibility="gone"
+			tools:visibility="visible">
+
+			<com.google.android.material.card.MaterialCardView
+				style="@style/Widget.Material3.CardView.Outlined"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				app:cardCornerRadius="16dp"
+				app:contentPadding="14dp">
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:orientation="vertical">
+
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:text="@string/ai_recap_story_section"
+						android:textAppearance="?attr/textAppearanceTitleSmall"
+						android:textColor="#FEA628" />
+
+					<TextView
+						android:id="@+id/textView_summary"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="8dp"
+						android:lineSpacingMultiplier="1.32"
+						android:textAppearance="?attr/textAppearanceBodyMedium"
+						android:textIsSelectable="true"
+						tools:text="Ringkasan cerita yang rapi dan bebas simbol..." />
+
+				</LinearLayout>
+
+			</com.google.android.material.card.MaterialCardView>
+
+			<com.google.android.material.card.MaterialCardView
+				android:id="@+id/card_key_events"
+				style="@style/Widget.Material3.CardView.Outlined"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="12dp"
+				app:cardCornerRadius="16dp"
+				app:contentPadding="14dp">
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:orientation="vertical">
+
+					<TextView
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:text="@string/ai_recap_key_events_section"
+						android:textAppearance="?attr/textAppearanceTitleSmall"
+						android:textColor="#FEA628" />
+
+					<LinearLayout
+						android:id="@+id/container_key_events"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="8dp"
+						android:orientation="vertical" />
+
+				</LinearLayout>
+
+			</com.google.android.material.card.MaterialCardView>
+
+			<TextView
+				android:id="@+id/textView_characters_header"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="16dp"
+				android:text="@string/ai_recap_characters_section"
+				android:textAppearance="?attr/textAppearanceTitleSmall"
+				android:textColor="#FEA628" />
+
+			<LinearLayout
+				android:id="@+id/container_characters"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="8dp"
+				android:orientation="vertical" />
+
+			<com.google.android.material.card.MaterialCardView
+				android:id="@+id/card_cliffhanger"
+				style="@style/Widget.Material3.CardView.Outlined"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="10dp"
+				app:cardCornerRadius="16dp"
+				app:contentPadding="14dp"
+				app:strokeColor="#66FEA628"
+				app:strokeWidth="1.2dp">
+
+				<LinearLayout
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:orientation="vertical">
+
+					<TextView
+						android:id="@+id/textView_cliffhanger_header"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:text="@string/ai_recap_cliffhanger_section"
+						android:textAppearance="?attr/textAppearanceTitleSmall"
+						android:textColor="#FEA628" />
+
+					<TextView
+						android:id="@+id/textView_cliffhanger"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="6dp"
+						android:lineSpacingMultiplier="1.25"
+						android:textAppearance="?attr/textAppearanceBodyMedium"
+						android:textIsSelectable="true"
+						tools:text="Situasi terkini karakter utama..." />
+
+				</LinearLayout>
+
+			</com.google.android.material.card.MaterialCardView>
+
+		</LinearLayout>
+
+	</androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

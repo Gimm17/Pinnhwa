@@ -12,6 +12,12 @@
 		android:layout_height="match_parent"
 		tools:background="@color/grey" />
 
+	<io.github.landwarderer.futon.reader.ui.ReaderTranslationOverlayView
+		android:id="@+id/translationOverlay"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:visibility="gone" />
+
 	<io.github.landwarderer.futon.core.ui.widgets.ZoomControl
 		android:id="@+id/zoomControl"
 		android:layout_width="wrap_content"

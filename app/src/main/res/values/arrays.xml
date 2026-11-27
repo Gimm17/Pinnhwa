@@ -116,6 +116,10 @@
 		<item>@string/manga_with_downloaded_chapters</item>
 		<item>@string/recently_read_manga</item>
 	</string-array>
+	<string-array name="discord_activity_types" translatable="false">
+		<item>@string/discord_activity_watching</item>
+		<item>@string/discord_activity_playing</item>
+	</string-array>
 	<string-array name="metered_network_options" translatable="false">
 		<item>@string/allow_always</item>
 		<item>@string/ask_every_time</item>
@@ -136,6 +140,39 @@
 		<item>@string/save_page</item>
 		<item>@string/automatic_scroll</item>
 		<item>@string/bookmark_add</item>
+		<item>@string/ai_translate_page</item>
+	</string-array>
+	<string-array name="ai_providers" translatable="false">
+		<item>@string/ai_provider_gemini</item>
+		<item>@string/ai_provider_openai</item>
+		<item>@string/ai_provider_openrouter</item>
+		<item>@string/ai_provider_anthropic</item>
+		<item>@string/ai_provider_custom</item>
+	</string-array>
+	<string-array name="values_ai_providers" translatable="false">
+		<item>gemini</item>
+		<item>openai</item>
+		<item>openrouter</item>
+		<item>anthropic</item>
+		<item>custom</item>
+	</string-array>
+	<string-array name="ai_target_languages" translatable="false">
+		<item>Bahasa Indonesia</item>
+		<item>English</item>
+		<item>日本語 (Japanese)</item>
+		<item>한국어 (Korean)</item>
+		<item>中文 (Chinese)</item>
+		<item>Español (Spanish)</item>
+		<item>Custom…</item>
+	</string-array>
+	<string-array name="values_ai_target_languages" translatable="false">
+		<item>Indonesian</item>
+		<item>English</item>
+		<item>Japanese</item>
+		<item>Korean</item>
+		<item>Chinese</item>
+		<item>Spanish</item>
+		<item>custom</item>
 	</string-array>
 	<string-array name="list_badges" translatable="false">
 		<item>@string/favourites</item>

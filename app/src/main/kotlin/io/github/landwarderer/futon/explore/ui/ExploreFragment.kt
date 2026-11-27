@@ -136,6 +136,7 @@ class ExploreFragment :
 			R.id.button_random -> viewModel.openRandom()
 			R.id.button_presets -> startActivity(SourcePresetListActivity.newIntent(v.context))
 			R.id.button_presets_dropdown -> showPresetsPopup(v)
+			R.id.button_ai_vibe -> router.openAiVibeDiscovery()
 		}
 	}
 

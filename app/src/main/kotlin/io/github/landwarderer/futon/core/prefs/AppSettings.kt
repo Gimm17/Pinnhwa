@@ -692,6 +692,97 @@ class AppSettings internal constructor(
 		get() = prefs.getString(KEY_DISCORD_TOKEN, null)?.trim()?.nullIfEmpty()
 		set(value) = prefs.edit { putString(KEY_DISCORD_TOKEN, value?.nullIfEmpty()) }
 
+	val discordActivityType: Int
+		get() = prefs.getString(KEY_DISCORD_ACTIVITY_TYPE, null)?.toIntOrNull() ?: 3
+
+	var discordCustomAppId: String?
+		get() = prefs.getString(KEY_DISCORD_APP_ID, null)?.trim()?.nullIfEmpty()
+		set(value) = prefs.edit { putString(KEY_DISCORD_APP_ID, value?.trim()?.nullIfEmpty()) }
+
+	var isAiEnabled: Boolean
+		get() = prefs.getBoolean(KEY_AI_ENABLED, false)
+		set(value) = prefs.edit { putBoolean(KEY_AI_ENABLED, value) }
+
+	var aiProviderId: String
+		get() = prefs.getString(KEY_AI_PROVIDER, null)?.trim()?.nullIfEmpty() ?: "gemini"
+		set(value) = prefs.edit { putString(KEY_AI_PROVIDER, value.trim().nullIfEmpty() ?: "gemini") }
+
+	var aiApiKey: String?
+		get() = prefs.getString(KEY_AI_API_KEY, null)?.trim()?.nullIfEmpty()
+		set(value) = prefs.edit { putString(KEY_AI_API_KEY, value?.trim()?.nullIfEmpty()) }
+
+	var aiModel: String?
+		get() = prefs.getString(KEY_AI_MODEL, null)?.trim()?.nullIfEmpty()
+		set(value) = prefs.edit { putString(KEY_AI_MODEL, value?.trim()?.nullIfEmpty()) }
+
+	var aiBaseUrl: String?
+		get() = prefs.getString(KEY_AI_BASE_URL, null)?.trim()?.nullIfEmpty()
+		set(value) = prefs.edit { putString(KEY_AI_BASE_URL, value?.trim()?.nullIfEmpty()) }
+
+	var aiTargetLanguageSelection: String
+		get() = prefs.getString(KEY_AI_TARGET_LANGUAGE, null)?.trim()?.nullIfEmpty() ?: "Indonesian"
+		set(value) = prefs.edit { putString(KEY_AI_TARGET_LANGUAGE, value.trim().nullIfEmpty() ?: "Indonesian") }
+
+	var aiCustomLanguage: String?
+		get() = prefs.getString(KEY_AI_CUSTOM_LANGUAGE, null)?.trim()?.nullIfEmpty()
+		set(value) = prefs.edit { putString(KEY_AI_CUSTOM_LANGUAGE, value?.trim()?.nullIfEmpty()) }
+
+	var aiTargetLanguage: String
+		get() {
+			val selected = aiTargetLanguageSelection
+			return when {
+				selected.equals("custom", ignoreCase = true) ->
+					aiCustomLanguage ?: "Bahasa Indonesia"
+				selected.equals("Indonesian", ignoreCase = true) ->
+					"Bahasa Indonesia"
+				else -> selected
+			}
+		}
+		set(value) {
+			val trimmed = value.trim().nullIfEmpty() ?: "Indonesian"
+			val preset = when {
+				trimmed.equals("Bahasa Indonesia", ignoreCase = true) || trimmed.equals("Indonesian", ignoreCase = true) -> "Indonesian"
+				trimmed.equals("English", ignoreCase = true) -> "English"
+				trimmed.equals("Japanese", ignoreCase = true) -> "Japanese"
+				trimmed.equals("Korean", ignoreCase = true) -> "Korean"
+				trimmed.equals("Chinese", ignoreCase = true) -> "Chinese"
+				trimmed.equals("Spanish", ignoreCase = true) -> "Spanish"
+				else -> {
+					aiCustomLanguage = trimmed
+					"custom"
+				}
+			}
+			aiTargetLanguageSelection = preset
+		}
+
+	val aiDailyLimit: Int
+		get() = prefs.getString(KEY_AI_DAILY_LIMIT, null)?.toIntOrNull()?.coerceAtLeast(0) ?: 50
+
+	fun getAiUsageCountForDate(dateIso: String): Int {
+		val storedDate = prefs.getString(KEY_AI_USAGE_DATE, null)
+		return if (storedDate == dateIso) {
+			prefs.getInt(KEY_AI_USAGE_COUNT, 0).coerceAtLeast(0)
+		} else {
+			0
+		}
+	}
+
+	fun incrementAiUsageCount(dateIso: String): Int {
+		val next = getAiUsageCountForDate(dateIso) + 1
+		prefs.edit {
+			putString(KEY_AI_USAGE_DATE, dateIso)
+			putInt(KEY_AI_USAGE_COUNT, next)
+		}
+		return next
+	}
+
+	fun resetAiUsageCount(dateIso: String) {
+		prefs.edit {
+			putString(KEY_AI_USAGE_DATE, dateIso)
+			putInt(KEY_AI_USAGE_COUNT, 0)
+		}
+	}
+
 	val isPeriodicalBackupEnabled: Boolean
 		get() = prefs.getBoolean(KEY_BACKUP_PERIODICAL_ENABLED, false)
 
@@ -1082,6 +1173,20 @@ class AppSettings internal constructor(
 		const val KEY_DISCORD_RPC = "discord_rpc"
 		const val KEY_DISCORD_RPC_SKIP_NSFW = "discord_rpc_skip_nsfw"
 		const val KEY_DISCORD_TOKEN = "discord_token"
+		const val KEY_DISCORD_ACTIVITY_TYPE = "discord_activity_type"
+		const val KEY_DISCORD_APP_ID = "discord_app_id"
+		const val KEY_AI_ENABLED = "ai_enabled"
+		const val KEY_AI_PROVIDER = "ai_provider"
+		const val KEY_AI_API_KEY = "ai_api_key"
+		const val KEY_AI_MODEL = "ai_model"
+		const val KEY_AI_BASE_URL = "ai_base_url"
+		const val KEY_AI_TARGET_LANGUAGE = "ai_target_language"
+		const val KEY_AI_CUSTOM_LANGUAGE = "ai_custom_language"
+		const val KEY_AI_DAILY_LIMIT = "ai_daily_limit"
+		const val KEY_AI_USAGE_DATE = "ai_usage_date"
+		const val KEY_AI_USAGE_COUNT = "ai_usage_count"
+		const val KEY_AI_TEST = "ai_test"
+		const val KEY_AI_RESET_USAGE = "ai_reset_usage"
 		const val KEY_CRASH_ANALYTICS_ENABLED = "crash_analytics_enabled"
 		const val KEY_GITHUB_MIRROR = "github_mirror"
 

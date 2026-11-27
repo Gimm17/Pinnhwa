@@ -62,8 +62,11 @@ import io.github.landwarderer.futon.details.ui.DetailsActivity
 import io.github.landwarderer.futon.details.ui.pager.ChaptersPagesSheet
 import io.github.landwarderer.futon.details.ui.related.RelatedMangaActivity
 import io.github.landwarderer.futon.details.ui.scrobbling.ScrobblingInfoSheet
+import io.github.landwarderer.futon.details.ui.AiRecapBottomSheet
+import io.github.landwarderer.futon.details.ui.AiRecapViewModel
 import io.github.landwarderer.futon.download.ui.dialog.DownloadDialogFragment
 import io.github.landwarderer.futon.download.ui.list.DownloadsActivity
+import io.github.landwarderer.futon.explore.ui.vibe.AiVibeDiscoveryActivity
 import io.github.landwarderer.futon.favourites.ui.FavouritesActivity
 import io.github.landwarderer.futon.favourites.ui.categories.FavouriteCategoriesActivity
 import io.github.landwarderer.futon.favourites.ui.categories.edit.FavouritesCategoryEditActivity
@@ -99,6 +102,7 @@ import io.github.landwarderer.futon.settings.storage.MangaDirectorySelectDialog
 import io.github.landwarderer.futon.settings.storage.directories.MangaDirectoriesActivity
 import io.github.landwarderer.futon.settings.tracker.categories.TrackerCategoriesConfigSheet
 import io.github.landwarderer.futon.stats.ui.StatsActivity
+import io.github.landwarderer.futon.stats.ui.achievements.AchievementsActivity
 import io.github.landwarderer.futon.stats.ui.sheet.MangaStatsSheet
 import io.github.landwarderer.futon.suggestions.ui.SuggestionsActivity
 import io.github.landwarderer.futon.tracker.ui.updates.UpdatesActivity
@@ -314,6 +318,14 @@ class AppRouter private constructor(
     fun openDiscordSettings() {
         startActivity(discordSettingsIntent(contextOrNull() ?: return))
     }
+
+    fun openAiSettings() {
+        startActivity(aiSettingsIntent(contextOrNull() ?: return))
+    }
+
+    fun openAiVibeDiscovery() = startActivity(AiVibeDiscoveryActivity::class.java)
+
+    fun openAchievements() = startActivity(AchievementsActivity::class.java)
 
     fun openReaderTapGridSettings() = startActivity(ReaderTapGridConfigActivity::class.java)
 
@@ -565,6 +577,13 @@ class AppRouter private constructor(
         TrackerCategoriesConfigSheet().showDistinct()
     }
 
+    fun showAiRecapSheet(manga: Manga, chapterId: Long = 0L) {
+        AiRecapBottomSheet().withArgs(2) {
+            putParcelable(KEY_MANGA, ParcelableManga(manga))
+            putLong(AiRecapViewModel.KEY_CHAPTER_ID, chapterId)
+        }.showDistinct()
+    }
+
     fun askForDownloadOverMeteredNetwork(onConfirmed: (allow: Boolean) -> Unit) {
         val context = contextOrNull() ?: return
         when (settings.allowDownloadOnMeteredNetwork) {
@@ -793,6 +812,10 @@ class AppRouter private constructor(
             Intent(context, SettingsActivity::class.java)
                 .setAction(ACTION_MANAGE_DISCORD)
 
+        fun aiSettingsIntent(context: Context) =
+            Intent(context, SettingsActivity::class.java)
+                .setAction(ACTION_MANAGE_AI)
+
         fun proxySettingsIntent(context: Context) =
             Intent(context, SettingsActivity::class.java)
                 .setAction(ACTION_PROXY)
@@ -878,6 +901,7 @@ class AppRouter private constructor(
         const val ACTION_SOURCE = "${BuildConfig.APPLICATION_ID}.action.MANAGE_SOURCE_SETTINGS"
         const val ACTION_SOURCES = "${BuildConfig.APPLICATION_ID}.action.MANAGE_SOURCES"
         const val ACTION_MANAGE_DISCORD = "${BuildConfig.APPLICATION_ID}.action.MANAGE_DISCORD"
+        const val ACTION_MANAGE_AI = "${BuildConfig.APPLICATION_ID}.action.MANAGE_AI"
         const val ACTION_SUGGESTIONS = "${BuildConfig.APPLICATION_ID}.action.MANAGE_SUGGESTIONS"
         const val ACTION_TRACKER = "${BuildConfig.APPLICATION_ID}.action.MANAGE_TRACKER"
         const val ACTION_PERIODIC_BACKUP = "${BuildConfig.APPLICATION_ID}.action.MANAGE_PERIODIC_BACKUP"

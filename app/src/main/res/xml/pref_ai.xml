@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:title="@string/pinnwha_ai">
+
+	<SwitchPreferenceCompat
+		android:defaultValue="false"
+		android:key="ai_enabled"
+		android:summary="@string/pinnwha_ai_summary"
+		android:title="@string/ai_enable_title" />
+
+	<ListPreference
+		android:defaultValue="gemini"
+		android:dependency="ai_enabled"
+		android:entries="@array/ai_providers"
+		android:entryValues="@array/values_ai_providers"
+		android:key="ai_provider"
+		android:title="@string/ai_provider_title" />
+
+	<EditTextPreference
+		android:dependency="ai_enabled"
+		android:dialogTitle="@string/ai_api_key_title"
+		android:key="ai_api_key"
+		android:title="@string/ai_api_key_title" />
+
+	<EditTextPreference
+		android:dependency="ai_enabled"
+		android:dialogTitle="@string/ai_model_title"
+		android:key="ai_model"
+		android:title="@string/ai_model_title" />
+
+	<EditTextPreference
+		android:dependency="ai_enabled"
+		android:dialogTitle="@string/ai_base_url_title"
+		android:key="ai_base_url"
+		android:title="@string/ai_base_url_title" />
+
+	<ListPreference
+		android:defaultValue="Indonesian"
+		android:dependency="ai_enabled"
+		android:entries="@array/ai_target_languages"
+		android:entryValues="@array/values_ai_target_languages"
+		android:key="ai_target_language"
+		android:title="@string/ai_target_language_title" />
+
+	<EditTextPreference
+		android:dependency="ai_enabled"
+		android:dialogTitle="@string/ai_custom_language_title"
+		android:key="ai_custom_language"
+		android:title="@string/ai_custom_language_title" />
+
+	<Preference
+		android:dependency="ai_enabled"
+		android:key="ai_test"
+		android:persistent="false"
+		android:summary="@string/ai_test_connection_summary"
+		android:title="@string/ai_test_connection"
+		app:allowDividerAbove="true"
+		app:icon="@drawable/ic_ai_sparkles" />
+
+	<PreferenceCategory
+		android:dependency="ai_enabled"
+		android:title="@string/ai_quota_category">
+
+		<EditTextPreference
+			android:defaultValue="50"
+			android:dialogMessage="@string/ai_daily_limit_dialog"
+			android:dialogTitle="@string/ai_daily_limit_title"
+			android:key="ai_daily_limit"
+			android:title="@string/ai_daily_limit_title" />
+
+		<Preference
+			android:key="ai_reset_usage"
+			android:persistent="false"
+			android:title="@string/ai_usage_today_title" />
+
+	</PreferenceCategory>
+
+</PreferenceScreen>

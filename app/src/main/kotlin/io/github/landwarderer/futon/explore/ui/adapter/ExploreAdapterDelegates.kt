@@ -41,6 +41,7 @@ fun exploreButtonsAD(
 	binding.buttonRandom.setOnClickListener(clickListener)
 	binding.buttonPresets.setOnClickListener(clickListener)
 	binding.buttonPresetsDropdown.setOnClickListener(clickListener)
+	binding.buttonAiVibe.setOnClickListener(clickListener)
 
 	bind {
 		if (item.isRandomLoading) {
