@@ -16,6 +16,7 @@ import io.github.landwarderer.futon.core.ui.BasePreferenceFragment
 import io.github.landwarderer.futon.core.util.ext.observe
 import io.github.landwarderer.futon.core.util.ext.withArgs
 import io.github.landwarderer.futon.scrobbling.discord.ui.DiscordAuthActivity
+import org.koitharu.kotatsu.parsers.util.nullIfEmpty
 
 @AndroidEntryPoint
 class DiscordSettingsFragment : BasePreferenceFragment(R.string.discord) {
@@ -34,13 +35,34 @@ class DiscordSettingsFragment : BasePreferenceFragment(R.string.discord) {
 				it.inputType = EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
 			}
 		}
+		findPreference<EditTextPreference>(AppSettings.KEY_DISCORD_APP_ID)?.let { pref ->
+			val defaultAppId = getString(R.string.discord_app_id)
+			pref.setOnBindEditTextListener {
+				it.hint = getString(R.string.discord_app_id_hint, defaultAppId)
+				it.inputType = EditorInfo.TYPE_CLASS_NUMBER
+			}
+			pref.summaryProvider = Preference.SummaryProvider<EditTextPreference> { editPref ->
+				editPref.text?.trim()?.nullIfEmpty() ?: getString(R.string.discord_app_id_summary)
+			}
+		}
 	}
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
 		viewModel.tokenState.observe(viewLifecycleOwner) { (state, token) ->
 			bindTokenPreference(state, token)
+			updatePreview()
 		}
+		viewModel.previewConfig.observe(viewLifecycleOwner) {
+			updatePreview()
+		}
+	}
+
+	private fun updatePreview() {
+		val preview = findPreference<DiscordPreviewPreference>(KEY_PREVIEW) ?: return
+		val (enabled, activityType) = viewModel.previewConfig.value
+		val (tokenState, _) = viewModel.tokenState.value
+		preview.updatePreview(enabled, activityType, tokenState)
 	}
 
 	override fun onDisplayPreferenceDialog(preference: Preference) {
@@ -52,6 +74,16 @@ class DiscordSettingsFragment : BasePreferenceFragment(R.string.discord) {
 			@Suppress("DEPRECATION")
 			f.setTargetFragment(this, 0)
 			f.show(parentFragmentManager, TokenDialogFragment.DIALOG_FRAGMENT_TAG)
+			return
+		}
+		if (preference is EditTextPreference && preference.key == AppSettings.KEY_DISCORD_APP_ID) {
+			if (parentFragmentManager.findFragmentByTag(AppIdDialogFragment.DIALOG_FRAGMENT_TAG) != null) {
+				return
+			}
+			val f = AppIdDialogFragment.newInstance(preference.key)
+			@Suppress("DEPRECATION")
+			f.setTargetFragment(this, 0)
+			f.show(parentFragmentManager, AppIdDialogFragment.DIALOG_FRAGMENT_TAG)
 			return
 		}
 		super.onDisplayPreferenceDialog(preference)
@@ -110,5 +142,32 @@ class DiscordSettingsFragment : BasePreferenceFragment(R.string.discord) {
 				putString(ARG_KEY, key)
 			}
 		}
+	}
+
+	class AppIdDialogFragment : EditTextPreferenceDialogFragmentCompat() {
+
+		override fun onPrepareDialogBuilder(builder: AlertDialog.Builder) {
+			super.onPrepareDialogBuilder(builder)
+			builder.setNeutralButton(R.string.reset) { _, _ ->
+				val editTextPreference = preference as EditTextPreference
+				if (editTextPreference.callChangeListener("")) {
+					editTextPreference.text = ""
+				}
+			}
+		}
+
+		companion object {
+
+			const val DIALOG_FRAGMENT_TAG: String = "androidx.preference.PreferenceFragment.DIALOG"
+
+			fun newInstance(key: String) = AppIdDialogFragment().withArgs(1) {
+				putString(ARG_KEY, key)
+			}
+		}
+	}
+
+	private companion object {
+
+		const val KEY_PREVIEW = "discord_preview"
 	}
 }

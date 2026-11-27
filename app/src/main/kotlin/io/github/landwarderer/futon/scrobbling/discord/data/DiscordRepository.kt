@@ -31,7 +31,7 @@ class DiscordRepository @Inject constructor(
 	@BaseHttpClient private val httpClient: OkHttpClient,
 ) {
 
-	private val appId = context.getString(R.string.discord_app_id)
+	private val defaultAppId = context.getString(R.string.discord_app_id)
 
 	suspend fun getMediaProxyUrl(url: String): String? {
 		if (isMediaProxyUrl(url)) {
@@ -40,6 +40,7 @@ class DiscordRepository @Inject constructor(
 		val token = checkNotNull(settings.discordToken) {
 			"Discord token is missing"
 		}
+		val appId = settings.discordCustomAppId ?: defaultAppId
 		val request = Request.Builder()
 			.url("https://discord.com/api/v10/applications/${appId}/external-assets")
 			.header(CommonHeaders.AUTHORIZATION, token)

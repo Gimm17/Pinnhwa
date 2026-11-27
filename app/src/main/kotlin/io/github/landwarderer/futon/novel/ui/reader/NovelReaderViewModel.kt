@@ -3,6 +3,7 @@ package io.github.landwarderer.futon.novel.ui.reader
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import io.github.landwarderer.futon.core.model.isNsfw
 import io.github.landwarderer.futon.core.model.parcelable.ParcelableManga
 import io.github.landwarderer.futon.core.nav.AppRouter
 import io.github.landwarderer.futon.core.parser.MangaDataRepository
@@ -16,6 +17,7 @@ import io.github.landwarderer.futon.novel.data.epub.EpubParser
 import io.github.landwarderer.futon.novel.data.pdf.PdfRendererHelper
 import io.github.landwarderer.futon.core.nav.ReaderIntent
 import io.github.landwarderer.futon.reader.ui.ReaderState
+import io.github.landwarderer.futon.scrobbling.discord.ui.DiscordRpc
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -33,12 +35,14 @@ class NovelReaderViewModel @Inject constructor(
 	private val mangaDataRepository: MangaDataRepository,
 	private val mangaRepositoryFactory: io.github.landwarderer.futon.core.parser.MangaRepository.Factory,
 	private val historyRepository: HistoryRepository,
+	private val discordRpc: DiscordRpc,
 	val settings: AppSettings,
 ) : BaseViewModel() {
 
 	private val initialManga: Manga? = savedStateHandle.get<ParcelableManga>(AppRouter.KEY_MANGA)?.manga
 	private val mangaId: Long = savedStateHandle.get<Long>(AppRouter.KEY_ID) ?: initialManga?.id ?: 0L
 	private val initialState: ReaderState? = savedStateHandle.get<ReaderState>(ReaderIntent.EXTRA_STATE)
+	private val isIncognitoArg: Boolean = savedStateHandle.get<Boolean>(ReaderIntent.EXTRA_INCOGNITO) == true
 
 	private val _manga = MutableStateFlow<Manga?>(initialManga)
 	val manga: StateFlow<Manga?> = _manga.asStateFlow()
@@ -77,6 +81,33 @@ class NovelReaderViewModel @Inject constructor(
 		super.onCleared()
 		pdfHelper?.close()
 		pdfHelper = null
+	}
+
+	fun onResume() {
+		notifyDiscordRpc()
+	}
+
+	fun onPause() = Unit
+
+	fun onStop() = Unit
+
+	private fun isIncognito(manga: Manga): Boolean {
+		return isIncognitoArg || settings.isIncognitoModeEnabled(manga.isNsfw())
+	}
+
+	private fun notifyDiscordRpc() {
+		val cur = _manga.value ?: return
+		val chap = _currentChapter.value ?: return
+		if (isIncognito(cur)) return
+		val total = _chapters.value.size
+		val idx = _currentChapterIndex.value
+		val chapterNum = chap.number.toInt().takeIf { it > 0 } ?: (idx + 1)
+		discordRpc.updateRpc(
+			manga = cur,
+			chapterNumber = chapterNum,
+			chaptersTotal = total,
+			fallbackChapterTitle = chap.title,
+		)
 	}
 
 	fun loadNovel() {
@@ -188,6 +219,7 @@ class NovelReaderViewModel @Inject constructor(
 					_chapterContent.value = content
 				}
 				saveReadingProgress(0f)
+				notifyDiscordRpc()
 			} catch (e: Exception) {
 				e.printStackTraceDebug()
 				_chapterContent.value = "<div style='padding: 32px; text-align: center;'><p>Error loading chapter.</p></div>"
@@ -216,6 +248,7 @@ class NovelReaderViewModel @Inject constructor(
 					_currentChapter.value = nextChapter
 					onChapterAppended.call(Pair(nextChapter.title.orEmpty(), html))
 					saveReadingProgress(0f)
+					notifyDiscordRpc()
 				}
 			} catch (e: Exception) {
 				e.printStackTraceDebug()

@@ -58,6 +58,7 @@ import io.github.landwarderer.futon.local.domain.model.LocalManga
 import io.github.landwarderer.futon.main.domain.CoverRestoreInterceptor
 import io.github.landwarderer.futon.main.ui.protect.AppProtectHelper
 import io.github.landwarderer.futon.main.ui.protect.ScreenshotPolicyHelper
+import io.github.landwarderer.futon.scrobbling.discord.ui.DiscordLifecycleObserver
 import io.github.landwarderer.futon.search.ui.MangaSuggestionsProvider
 import io.github.landwarderer.futon.sync.domain.SyncController
 import io.github.landwarderer.futon.widget.WidgetUpdater
@@ -180,12 +181,14 @@ interface AppModule {
 			screenshotPolicyHelper: ScreenshotPolicyHelper,
 			foregroundActivityHolder: ForegroundActivityHolder,
 			captchaAutoResolveCoordinator: CaptchaAutoResolveCoordinator,
+			discordLifecycleObserver: DiscordLifecycleObserver,
 		): Set<@JvmSuppressWildcards Application.ActivityLifecycleCallbacks> = arraySetOf(
 			appProtectHelper,
 			activityRecreationHandle,
 			screenshotPolicyHelper,
 			foregroundActivityHolder,
 			captchaAutoResolveCoordinator,
+			discordLifecycleObserver,
 		)
 
 		@Provides

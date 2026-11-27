@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.preference.PreferenceScreen
-	xmlns:android="http://schemas.android.com/apk/res/android">
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto">
+
+	<io.github.landwarderer.futon.settings.discord.DiscordPreviewPreference
+		android:key="discord_preview"
+		android:persistent="false"
+		android:selectable="false" />
 
 	<SwitchPreferenceCompat
 		android:defaultValue="false"
@@ -13,6 +19,21 @@
 		android:key="discord_token"
 		android:summary="@string/discord_token_summary"
 		android:title="@string/discord_token" />
+
+	<ListPreference
+		android:defaultValue="3"
+		android:dependency="discord_rpc"
+		android:entries="@array/discord_activity_types"
+		android:entryValues="@array/values_discord_activity_types"
+		android:key="discord_activity_type"
+		android:title="@string/discord_activity_type"
+		app:useSimpleSummaryProvider="true" />
+
+	<EditTextPreference
+		android:dependency="discord_rpc"
+		android:key="discord_app_id"
+		android:summary="@string/discord_app_id_summary"
+		android:title="@string/discord_app_id_title" />
 
 	<SwitchPreferenceCompat
 		android:dependency="discord_rpc"

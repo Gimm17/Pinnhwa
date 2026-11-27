@@ -17,10 +17,12 @@ import org.koitharu.kotatsu.parsers.model.MangaChapter
 import org.koitharu.kotatsu.parsers.model.MangaTag
 import org.koitharu.kotatsu.parsers.util.longHashCode
 import io.github.landwarderer.futon.core.model.LocalNovelSource
+import io.github.landwarderer.futon.core.model.isNsfw
 import io.github.landwarderer.futon.core.model.parcelable.ParcelableManga
 import io.github.landwarderer.futon.core.nav.AppRouter
 import io.github.landwarderer.futon.core.nav.ReaderIntent
 import io.github.landwarderer.futon.core.parser.MangaDataRepository
+import io.github.landwarderer.futon.core.prefs.AppSettings
 import io.github.landwarderer.futon.core.ui.BaseViewModel
 import io.github.landwarderer.futon.core.util.ext.MutableEventFlow
 import io.github.landwarderer.futon.core.util.ext.call
@@ -30,6 +32,7 @@ import io.github.landwarderer.futon.core.util.ext.toFileOrNull
 import io.github.landwarderer.futon.history.data.HistoryRepository
 import io.github.landwarderer.futon.novel.data.pdf.PdfRendererHelper
 import io.github.landwarderer.futon.reader.ui.ReaderState
+import io.github.landwarderer.futon.scrobbling.discord.ui.DiscordRpc
 import java.io.File
 import javax.inject.Inject
 
@@ -38,6 +41,8 @@ class PdfReaderViewModel @Inject constructor(
 	savedStateHandle: SavedStateHandle,
 	private val mangaDataRepository: MangaDataRepository,
 	private val historyRepository: HistoryRepository,
+	private val discordRpc: DiscordRpc,
+	private val settings: AppSettings,
 	@ApplicationContext private val context: Context,
 ) : BaseViewModel() {
 
@@ -45,6 +50,7 @@ class PdfReaderViewModel @Inject constructor(
 	private val mangaId: Long = savedStateHandle.get<Long>(AppRouter.KEY_ID) ?: initialManga?.id ?: 0L
 	private val dataUri: Uri? = savedStateHandle.get<Uri>(AppRouter.KEY_DATA)
 	private val initialState: ReaderState? = savedStateHandle.get<ReaderState>(ReaderIntent.EXTRA_STATE)
+	private val isIncognitoArg: Boolean = savedStateHandle.get<Boolean>(ReaderIntent.EXTRA_INCOGNITO) == true
 
 	private val _manga = MutableStateFlow<Manga?>(initialManga)
 	val manga: StateFlow<Manga?> = _manga.asStateFlow()
@@ -67,6 +73,27 @@ class PdfReaderViewModel @Inject constructor(
 		super.onCleared()
 		pdfHelper?.close()
 		pdfHelper = null
+	}
+
+	fun onResume() {
+		notifyDiscordRpc(_currentPage.value)
+	}
+
+	fun onPause() = Unit
+
+	fun onStop() = Unit
+
+	private fun notifyDiscordRpc(page: Int) {
+		val cur = _manga.value ?: return
+		val count = _pageCount.value
+		if (count <= 0) return
+		if (isIncognitoArg || settings.isIncognitoModeEnabled(cur.isNsfw())) return
+		discordRpc.updateRpc(
+			manga = cur,
+			chapterNumber = page + 1,
+			chaptersTotal = count,
+			fallbackChapterTitle = "Page ${page + 1}",
+		)
 	}
 
 	fun getPdfHelper(): PdfRendererHelper? = pdfHelper
@@ -177,6 +204,7 @@ class PdfReaderViewModel @Inject constructor(
 				_currentPage.value = resumePage
 				if (count > 0) {
 					onJumpToPage.call(resumePage)
+					notifyDiscordRpc(resumePage)
 				}
 			} catch (e: CancellationException) {
 				throw e
@@ -192,6 +220,7 @@ class PdfReaderViewModel @Inject constructor(
 		if (_currentPage.value == page) return
 		_currentPage.value = page
 		saveReadingProgress(page)
+		notifyDiscordRpc(page)
 	}
 
 	fun jumpToPage(page: Int) {
@@ -200,6 +229,7 @@ class PdfReaderViewModel @Inject constructor(
 		val clamped = page.coerceIn(0, count - 1)
 		_currentPage.value = clamped
 		saveReadingProgress(clamped)
+		notifyDiscordRpc(clamped)
 		onJumpToPage.call(clamped)
 	}
 

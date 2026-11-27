@@ -34,6 +34,17 @@ class DiscordSettingsViewModel @Inject constructor(
 		TokenState.CHECKING to settings.discordToken,
 	)
 
+	val previewConfig: StateFlow<Pair<Boolean, Int>> = settings.observe(
+		AppSettings.KEY_DISCORD_RPC,
+		AppSettings.KEY_DISCORD_ACTIVITY_TYPE,
+	).flatMapLatest {
+		flow { emit(settings.isDiscordRpcEnabled to settings.discordActivityType) }
+	}.stateIn(
+		viewModelScope + Dispatchers.IO,
+		SharingStarted.Eagerly,
+		settings.isDiscordRpcEnabled to settings.discordActivityType,
+	)
+
 	private fun checkToken(): Flow<Pair<TokenState, String?>> = flow {
 		val token = settings.discordToken
 		if (!settings.isDiscordRpcEnabled) {

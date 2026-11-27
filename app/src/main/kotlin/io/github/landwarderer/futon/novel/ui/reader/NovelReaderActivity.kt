@@ -70,6 +70,21 @@ class NovelReaderActivity :
 		observeViewModel()
 	}
 
+	override fun onResume() {
+		super.onResume()
+		viewModel.onResume()
+	}
+
+	override fun onPause() {
+		super.onPause()
+		viewModel.onPause()
+	}
+
+	override fun onStop() {
+		super.onStop()
+		viewModel.onStop()
+	}
+
 	override fun onDestroy() {
 		viewBinding.webView.destroy()
 		super.onDestroy()
