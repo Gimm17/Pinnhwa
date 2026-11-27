@@ -30,7 +30,7 @@ import javax.inject.Inject
 
 /**
  * Silent foreground service that keeps the Discord Gateway WebSocket alive across app switches
- * and disconnects cleanly when the user taps Stop or swipes Pinnwha from Recents.
+ * and disconnects cleanly when the user taps Stop or swipes Pinnhwa from Recents.
  */
 @AndroidEntryPoint
 class DiscordPresenceService : Service() {

@@ -44,7 +44,7 @@ object AchievementCatalog {
 		Spec(
 			id = "first_chapter",
 			title = "First Panel",
-			description = "Start reading your first series on Pinnwha",
+			description = "Start reading your first series on Pinnhwa",
 			target = 1,
 			selector = { it.totalSeriesRead },
 		),

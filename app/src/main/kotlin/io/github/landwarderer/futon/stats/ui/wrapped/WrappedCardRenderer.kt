@@ -77,7 +77,7 @@ object WrappedCardRenderer {
 			typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
 			letterSpacing = 0.16f
 		}
-		canvas.drawText("PINNWHA WRAPPED", 84f, 128f, brandPaint)
+		canvas.drawText("PINNHWA WRAPPED", 84f, 128f, brandPaint)
 
 		val subtitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
 			color = Color.parseColor("#A48C7F")
@@ -187,7 +187,7 @@ object WrappedCardRenderer {
 			color = Color.parseColor("#77F1DFD5")
 			textSize = 26f
 		}
-		canvas.drawText("Pinnwha Manga & Manhwa Reader", 84f, 1372f, footerPaint)
+		canvas.drawText("Pinnhwa Manga & Manhwa Reader", 84f, 1372f, footerPaint)
 
 		return bitmap
 	}
@@ -228,7 +228,7 @@ object WrappedCardRenderer {
 
 	fun writeCachePng(context: Context, bitmap: Bitmap): Uri {
 		val dir = File(context.cacheDir, "wrapped").apply { mkdirs() }
-		val outFile = File(dir, "pinnwha_wrapped.png")
+		val outFile = File(dir, "pinnhwa_wrapped.png")
 		FileOutputStream(outFile).use { stream ->
 			bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
 		}
@@ -236,12 +236,12 @@ object WrappedCardRenderer {
 	}
 
 	fun saveToPictures(context: Context, bitmap: Bitmap): Uri {
-		val fileName = "Pinnwha_Wrapped_${System.currentTimeMillis()}.png"
+		val fileName = "Pinnhwa_Wrapped_${System.currentTimeMillis()}.png"
 		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
 			val values = ContentValues().apply {
 				put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
 				put(MediaStore.Images.Media.MIME_TYPE, "image/png")
-				put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Pinnwha")
+				put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/Pinnhwa")
 				put(MediaStore.Images.Media.IS_PENDING, 1)
 			}
 			val resolver = context.contentResolver
@@ -258,7 +258,7 @@ object WrappedCardRenderer {
 			@Suppress("DEPRECATION")
 			val picturesDir = File(
 				Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
-				"Pinnwha",
+				"Pinnhwa",
 			).apply { mkdirs() }
 			val outFile = File(picturesDir, fileName)
 			FileOutputStream(outFile).use { stream ->

@@ -79,9 +79,9 @@
 
 	<Preference
 		android:fragment="io.github.landwarderer.futon.settings.ai.AiSettingsFragment"
-		android:key="pinnwha_ai"
-		android:summary="@string/pinnwha_ai_summary"
-		android:title="@string/pinnwha_ai"
+		android:key="pinnhwa_ai"
+		android:summary="@string/pinnhwa_ai_summary"
+		android:title="@string/pinnhwa_ai"
 		app:icon="@drawable/ic_ai_sparkles" />
 
 	<SwitchPreferenceCompat

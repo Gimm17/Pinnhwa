@@ -29,7 +29,7 @@
 | **AI Reader Suite** | In-reader page translation overlay + bubble transcript sheet, AI Story Recap per series, and AI Vibe Discovery (supports Gemini, OpenAI, OpenRouter, Anthropic & Custom endpoints) |
 | **Discord Rich Presence** | Custom Application ID option, foreground presence service, live settings preview card, lifecycle sync across Manga, Novel & PDF readers, and NSFW incognito guard |
 | **Stats & Gamification** | Daily reading streak calculator, milestone achievements dashboard, persona titles, and shareable Wrapped summary cards |
-| **Custom Identity** | Dedicated **Pinnhwa** branding (`io.github.pinnwha.app`), custom app/shortcut/notification icons, `pinnwha://` deep links, and safe debug key handling |
+| **Custom Identity** | Dedicated **Pinnhwa** branding (`io.github.pinnwha.app`), custom app/shortcut/notification icons, `pinnhwa://` deep links, and safe debug key handling |
 
 ---
 

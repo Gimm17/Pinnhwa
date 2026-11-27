@@ -86,4 +86,4 @@ data class AiUsageSnapshot(
 class AiNotConfiguredException(message: String) : IllegalStateException(message)
 
 class AiQuotaExceededException(val used: Int, val limit: Int) :
-	IllegalStateException("Daily Pinnwha AI request limit reached ($used/$limit)")
+	IllegalStateException("Daily Pinnhwa AI request limit reached ($used/$limit)")

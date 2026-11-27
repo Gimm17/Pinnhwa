@@ -236,6 +236,6 @@ class AiRecapUseCase @Inject constructor(
 	}
 
 	companion object {
-		private const val CACHE_V2_PREFIX = "[PINNWHA_RECAP_V2]"
+		private const val CACHE_V2_PREFIX = "[PINNHWA_RECAP_V2]"
 	}
 }

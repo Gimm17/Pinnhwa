@@ -2,12 +2,12 @@
 <PreferenceScreen
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
-	android:title="@string/pinnwha_ai">
+	android:title="@string/pinnhwa_ai">
 
 	<SwitchPreferenceCompat
 		android:defaultValue="false"
 		android:key="ai_enabled"
-		android:summary="@string/pinnwha_ai_summary"
+		android:summary="@string/pinnhwa_ai_summary"
 		android:title="@string/ai_enable_title" />
 
 	<ListPreference

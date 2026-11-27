@@ -29,4 +29,4 @@ dependencyResolutionManagement {
 }
 
 include ':app'
-rootProject.name = "Pinnwha"
+rootProject.name = "Pinnhwa"

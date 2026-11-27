@@ -90,7 +90,7 @@ class AiClientService @Inject constructor(
 			model = model,
 			apiKey = apiKey,
 			systemPrompt = "You are a concise health-check responder.",
-			userPrompt = "Reply strictly with: Pinnwha AI ready",
+			userPrompt = "Reply strictly with: Pinnhwa AI ready",
 			imageBytes = null,
 			mimeType = "image/jpeg",
 			expectJson = false,
@@ -115,10 +115,10 @@ class AiClientService @Inject constructor(
 		countQuota: Boolean,
 	): String {
 		if (!settings.isAiEnabled) {
-			throw AiNotConfiguredException("Pinnwha AI is disabled in Settings -> Services -> Pinnwha AI")
+			throw AiNotConfiguredException("Pinnhwa AI is disabled in Settings -> Services -> Pinnhwa AI")
 		}
 		val apiKey = settings.aiApiKey?.takeIf { it.isNotBlank() }
-			?: throw AiNotConfiguredException("Missing AI API key in Settings -> Services -> Pinnwha AI")
+			?: throw AiNotConfiguredException("Missing AI API key in Settings -> Services -> Pinnhwa AI")
 		val today = LocalDate.now().toString()
 		val limit = settings.aiDailyLimit
 		val used = settings.getAiUsageCountForDate(today)
@@ -181,7 +181,7 @@ class AiClientService @Inject constructor(
 			AiProvider.OPENROUTER -> {
 				requestBuilder.header("Authorization", "Bearer $apiKey")
 				requestBuilder.header("HTTP-Referer", "https://github.com/AppFuton/Futon")
-				requestBuilder.header("X-Title", "Pinnwha")
+				requestBuilder.header("X-Title", "Pinnhwa")
 			}
 
 			AiProvider.OPENAI,

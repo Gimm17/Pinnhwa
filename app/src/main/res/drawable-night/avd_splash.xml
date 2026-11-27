@@ -9,7 +9,7 @@
 			android:viewportWidth="320"
 			android:viewportHeight="320">
 			<group
-				android:name="pinnwha_group"
+				android:name="pinnhwa_group"
 				android:pivotX="160"
 				android:pivotY="160"
 				android:scaleX="0.85"
@@ -30,7 +30,7 @@
 			</group>
 		</vector>
 	</aapt:attr>
-	<target android:name="pinnwha_group">
+	<target android:name="pinnhwa_group">
 		<aapt:attr name="android:animation">
 			<set>
 				<objectAnimator

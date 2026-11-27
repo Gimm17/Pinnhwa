@@ -42,7 +42,7 @@
 					android:textColor="#B5BAC1"
 					android:textSize="11sp"
 					android:textStyle="bold"
-					tools:text="Watching Pinnwha" />
+					tools:text="Watching Pinnhwa" />
 
 				<TextView
 					android:id="@+id/textPreviewStatus"

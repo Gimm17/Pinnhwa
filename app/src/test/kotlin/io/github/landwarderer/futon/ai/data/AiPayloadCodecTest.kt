@@ -49,9 +49,9 @@ class AiPayloadCodecTest {
 
 	@Test
 	fun testExtractResponsesAcrossProviders() {
-		val geminiJson = """{"candidates":[{"content":{"parts":[{"text":"Pinnwha AI ready"}]}}]}"""
+		val geminiJson = """{"candidates":[{"content":{"parts":[{"text":"Pinnhwa AI ready"}]}}]}"""
 		assertEquals(
-			"Pinnwha AI ready",
+			"Pinnhwa AI ready",
 			AiPayloadCodec.extractTextFromResponse(AiProvider.GEMINI, geminiJson, json),
 		)
 

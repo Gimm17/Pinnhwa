@@ -72,7 +72,7 @@
 		android:textAppearance="?attr/textAppearanceBodyMedium"
 		android:textColor="?attr/colorError"
 		android:visibility="gone"
-		tools:text="Pinnwha AI is disabled" />
+		tools:text="Pinnhwa AI is disabled" />
 
 	<com.google.android.material.button.MaterialButton
 		android:id="@+id/button_configure_ai"

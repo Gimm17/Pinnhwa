@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">Pinnwha</string>
+    <string name="app_name" translatable="false">Pinnhwa</string>
     <string name="local_storage">Local storage</string>
     <string name="favourites">Favorites</string>
     <string name="history">History</string>
@@ -133,12 +133,12 @@
     <string name="enter_password">Enter password</string>
     <string name="wrong_password">Wrong password</string>
     <string name="protect_application">Protect the app</string>
-    <string name="protect_application_summary">Ask for password when starting Pinnwha</string>
+    <string name="protect_application_summary">Ask for password when starting Pinnhwa</string>
     <string name="repeat_password">Repeat the password</string>
     <string name="passwords_mismatch">Mismatching passwords</string>
     <string name="about">About</string>
     <string name="app_version">Version %s</string>
-    <string name="check_for_updates">Check for updates: This checks for newer GitHub release. If you installed Pinnwha from a store, better use the store\'s client for this.</string>
+    <string name="check_for_updates">Check for updates: This checks for newer GitHub release. If you installed Pinnhwa from a store, better use the store\'s client for this.</string>
     <string name="no_update_available">No updates available</string>
     <string name="right_to_left">Right-to-left</string>
     <string name="create_category">New category</string>
@@ -335,7 +335,7 @@
     <string name="import_completed_hint">You can delete the original file from storage to save space</string>
     <string name="import_will_start_soon">Import will start soon</string>
     <string name="feed">Feed</string>
-    <string name="manga_error_description_pattern">Error details:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Try to &lt;a href="%2$s"&gt;open manga in a web browser&lt;/a&gt; to ensure it is available on its source&lt;br&gt;2. Make sure you are using the &lt;a href="pinnwha://about"&gt;latest version of Pinnwha&lt;/a&gt;&lt;br&gt;3. If it is available, send an error report to the developers.</string>
+    <string name="manga_error_description_pattern">Error details:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Try to &lt;a href="%2$s"&gt;open manga in a web browser&lt;/a&gt; to ensure it is available on its source&lt;br&gt;2. Make sure you are using the &lt;a href="pinnhwa://about"&gt;latest version of Pinnhwa&lt;/a&gt;&lt;br&gt;3. If it is available, send an error report to the developers.</string>
     <string name="history_shortcuts">Show recent manga shortcuts</string>
     <string name="history_shortcuts_summary">Make recent manga available by long pressing on application icon</string>
     <string name="reader_control_ltr_summary">Do not adjust the page switching direction to the reader mode, e. g. pressing the right key always switches to the next page. This option affects only hardware input devices</string>
@@ -675,7 +675,7 @@
     <string name="show_pages_thumbs">Show pages thumbnails</string>
     <string name="show_pages_thumbs_summary">Enable the \"Pages\" tab on the details screen</string>
     <string name="error_no_data_received">No data was received from server</string>
-    <string name="unsupported_backup_message">Please select a proper Pinnwha backup file</string>
+    <string name="unsupported_backup_message">Please select a proper Pinnhwa backup file</string>
     <string name="list_ellipsize_pattern" translatable="false">(+%d)</string>
     <!-- Short hours format pattern -->
     <string name="hours_short">%d h</string>
@@ -734,8 +734,8 @@
     <string name="chapters_read">Chapters read</string>
     <string name="chapters_left">Chapters left</string>
     <string name="external_source">External/plugin</string>
-    <string name="plugin_incompatible">Incompatible plugin or internal error. Make sure you are using the latest version of the plugin and Pinnwha</string>
-    <string name="plugin_incompatible_with_cause">Plugin error: %s\n Make sure you are using the latest version of the plugin and Pinnwha</string>
+    <string name="plugin_incompatible">Incompatible plugin or internal error. Make sure you are using the latest version of the plugin and Pinnhwa</string>
+    <string name="plugin_incompatible_with_cause">Plugin error: %s\n Make sure you are using the latest version of the plugin and Pinnhwa</string>
     <string name="connection_ok">Connection is OK</string>
     <string name="invalid_proxy_configuration">Invalid proxy configuration</string>
     <string name="show_quick_filters">Show quick filters</string>
@@ -841,7 +841,7 @@
     <string name="send_backups_telegram">Send backups in Telegram</string>
     <string name="test_connection">Test connection</string>
     <string name="telegram_chat_id_summary">Enter the chat ID where backups should be sent</string>
-    <string name="open_telegram_bot_summary">Press to open chat with Pinnwha Backup Bot</string>
+    <string name="open_telegram_bot_summary">Press to open chat with Pinnhwa Backup Bot</string>
     <string name="clear_database">Clear database</string>
     <string name="clear_database_summary">Delete information about manga that is not used</string>
     <string name="enable_all_sources">Enable all manga sources</string>
@@ -873,10 +873,10 @@
     <string name="search_disabled_sources">Search through disabled sources</string>
     <string name="error_details">Error details</string>
     <string name="error_disclaimer_manga">Try to open manga in a web browser to ensure it is available on its source.</string>
-    <string name="error_disclaimer_app_outdated">It looks like your version of Pinnwha is out of date. Please install the latest version to get all available fixes.</string>
+    <string name="error_disclaimer_app_outdated">It looks like your version of Pinnhwa is out of date. Please install the latest version to get all available fixes.</string>
     <string name="error_disclaimer_report">You can submit a bug report to the developers. This will help us investigate and fix the issue.</string>
     <string name="link_to_manga_on_s">Link to manga on %s</string>
-    <string name="link_to_manga_in_app">Link to manga in Pinnwha</string>
+    <string name="link_to_manga_in_app">Link to manga in Pinnhwa</string>
     <string name="clear_browser_data">Clear browser data</string>
     <string name="clear_browser_data_summary">Clear browser data such as cache and cookies. Warning: Authorization in manga sources may become invalid</string>
     <string name="no_write_permission_to_file">Does not have permission to write a file</string>
@@ -927,8 +927,8 @@
     <string name="discord_token_hint">Paste your Discord Token here</string>
     <string name="discord_rpc_summary">Show your reading status on Discord</string>
     <string name="obtain">Obtain</string>
-    <string name="discord_rpc_description">Reading manga on Pinnwha - a manga reader app</string>
-    <string name="discord_rpc_app_name" translatable="false">Pinnwha</string>
+    <string name="discord_rpc_description">Reading manga on Pinnhwa - a manga reader app</string>
+    <string name="discord_rpc_app_name" translatable="false">Pinnhwa</string>
     <string name="discord_activity_type">Activity type</string>
     <string name="discord_activity_watching">Watching</string>
     <string name="discord_activity_playing">Playing</string>
@@ -939,7 +939,7 @@
     <string name="discord_state_exploring">Exploring manhwa</string>
     <string name="discord_state_searching">Searching titles</string>
     <string name="discord_app_id_title">Custom Application ID</string>
-    <string name="discord_app_id_summary">Optional: use your own Discord Developer App ID named Pinnwha</string>
+    <string name="discord_app_id_summary">Optional: use your own Discord Developer App ID named Pinnhwa</string>
     <string name="discord_app_id_hint">Default: %s</string>
     <string name="discord_preview_header_watching">Watching %s</string>
     <string name="discord_preview_header_playing">Playing %s</string>
@@ -1051,7 +1051,7 @@
     <string name="onboarding_back">Back</string>
     <string name="onboarding_get_started">Get Started</string>
     <string name="onboarding_page1_badge">FREE &amp; OPEN SOURCE</string>
-    <string name="onboarding_page1_title">Welcome to Pinnwha</string>
+    <string name="onboarding_page1_title">Welcome to Pinnhwa</string>
     <string name="onboarding_page1_subtitle">Your modern, unified manga and light novel reader for Android.</string>
     <string name="onboarding_page1_feature1">Ad-free, fast, and battery-friendly reading</string>
     <string name="onboarding_page1_feature2">Offline downloads &amp; background chapter updates</string>
@@ -1077,7 +1077,7 @@
     <string name="onboarding_page4_feature2">Organize favorites into custom categories</string>
     <string name="onboarding_page4_feature3">Tap Get Started below to begin your journey</string>
     <string name="about_onboarding">Replay Intro Walkthrough</string>
-    <string name="about_onboarding_summary">Learn how to use Pinnwha, dual modes, and source extensions</string>
+    <string name="about_onboarding_summary">Learn how to use Pinnhwa, dual modes, and source extensions</string>
     <string name="spotlight_switcher_tag">Use this to switch between manga and novels</string>
     <string name="spotlight_switcher_got_it">Got it</string>
     <string name="e_ink">E-Ink</string>
@@ -1160,10 +1160,10 @@
     <string name="update_removed">Update removed</string>
     <string name="recently_read_manga">Recently read manga</string>
 
-    <!-- Pinnwha AI Settings -->
-    <string name="pinnwha_ai">Pinnwha AI</string>
-    <string name="pinnwha_ai_summary">Translate panels, anti-spoiler recaps, and AI vibe recommendations using your API key</string>
-    <string name="ai_enable_title">Enable Pinnwha AI</string>
+    <!-- Pinnhwa AI Settings -->
+    <string name="pinnhwa_ai">Pinnhwa AI</string>
+    <string name="pinnhwa_ai_summary">Translate panels, anti-spoiler recaps, and AI vibe recommendations using your API key</string>
+    <string name="ai_enable_title">Enable Pinnhwa AI</string>
     <string name="ai_provider_title">AI provider</string>
     <string name="ai_provider_gemini">Google Gemini</string>
     <string name="ai_provider_openai">OpenAI</string>
@@ -1244,18 +1244,18 @@
     <string name="best_streak_days">Best streak: %d days</string>
     <string name="active_today">Active today</string>
     <string name="streak_keep_alive">Read a chapter today to keep your streak</string>
-    <string name="generate_wrapped_card">Pinnwha Wrapped Card</string>
-    <string name="wrapped_card_title">Pinnwha Wrapped</string>
+    <string name="generate_wrapped_card">Pinnhwa Wrapped Card</string>
+    <string name="wrapped_card_title">Pinnhwa Wrapped</string>
     <string name="wrapped_share">Share PNG</string>
     <string name="wrapped_save_gallery">Save to Pictures</string>
-    <string name="wrapped_saved_gallery">Saved Wrapped card to Pictures/Pinnwha</string>
+    <string name="wrapped_saved_gallery">Saved Wrapped card to Pictures/Pinnhwa</string>
     <string name="achievements_unlocked_progress">%1$d / %2$d badges unlocked</string>
     <string name="total_reading_hours">%.1f hrs</string>
     <string name="total_pages_read">%d pages</string>
     <string name="total_series_read">%d series</string>
     <string name="top_genre_label">Top genre: %s</string>
     <string name="top_manga_label">Top read: %s</string>
-    <string name="pinnwha_wrapped_subtitle">Reading Journey Summary</string>
+    <string name="pinnhwa_wrapped_subtitle">Reading Journey Summary</string>
     <string name="achievement_unlocked_on">Unlocked %s</string>
     <string name="fix_broken_sources">Fix broken sources</string>
     <string name="auto_replace_source">Auto-replace (most complete)</string>

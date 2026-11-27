@@ -6,7 +6,7 @@
 
 		<intent
 			android:action="android.intent.action.VIEW"
-			android:data="pinnwha://sync-settings" />
+			android:data="pinnhwa://sync-settings" />
 	</Preference>
 
 </PreferenceScreen>

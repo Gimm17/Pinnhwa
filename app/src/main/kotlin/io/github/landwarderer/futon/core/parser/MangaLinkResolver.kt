@@ -26,7 +26,7 @@ class MangaLinkResolver @Inject constructor(
 ) {
 
 	suspend fun resolve(uri: Uri): Manga {
-		return if (uri.scheme == "pinnwha" || uri.scheme == "futon" || uri.host == "futonapp.pages.dev") {
+		return if (uri.scheme == "pinnhwa" || uri.scheme == "pinnwha" || uri.scheme == "futon" || uri.host == "futonapp.pages.dev") {
 			resolveAppLink(uri)
 		} else {
 			resolveExternalLink(uri.toString())
@@ -119,7 +119,7 @@ class MangaLinkResolver @Inject constructor(
 
 		fun isValidLink(str: String): Boolean {
 			return str.isHttpUrl() ||
-				str.startsWith("pinnwha://", ignoreCase = true) ||
+				str.startsWith("pinnhwa://", ignoreCase = true) || str.startsWith("pinnwha://", ignoreCase = true) ||
 				str.startsWith("futon://", ignoreCase = true)
 		}
 	}

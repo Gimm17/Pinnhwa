@@ -21,7 +21,7 @@ import org.koitharu.kotatsu.parsers.util.nullIfEmpty
 
 @AndroidEntryPoint
 class AiSettingsFragment :
-	BasePreferenceFragment(R.string.pinnwha_ai),
+	BasePreferenceFragment(R.string.pinnhwa_ai),
 	SharedPreferences.OnSharedPreferenceChangeListener {
 
 	private val viewModel by viewModels<AiSettingsViewModel>()
