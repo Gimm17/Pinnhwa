@@ -30,6 +30,12 @@ abstract class BookmarksDao {
 	@Query("SELECT * FROM bookmarks WHERE manga_id = :mangaId ORDER BY percent")
 	abstract fun observe(mangaId: Long): Flow<List<BookmarkEntity>>
 
+	@Query("SELECT * FROM bookmarks WHERE manga_id = :mangaId ORDER BY percent")
+	abstract suspend fun findForManga(mangaId: Long): List<BookmarkEntity>
+
+	@Query("DELETE FROM bookmarks WHERE manga_id = :mangaId")
+	abstract suspend fun deleteForManga(mangaId: Long): Int
+
 	@Transaction
 	@Query(
 		"SELECT * FROM manga JOIN bookmarks ON bookmarks.manga_id = manga.manga_id ORDER BY percent",

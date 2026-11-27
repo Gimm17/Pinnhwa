@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name" translatable="false">Futon</string>
+    <string name="app_name" translatable="false">Pinnwha</string>
     <string name="local_storage">Local storage</string>
     <string name="favourites">Favorites</string>
     <string name="history">History</string>
@@ -133,12 +133,12 @@
     <string name="enter_password">Enter password</string>
     <string name="wrong_password">Wrong password</string>
     <string name="protect_application">Protect the app</string>
-    <string name="protect_application_summary">Ask for password when starting Futon</string>
+    <string name="protect_application_summary">Ask for password when starting Pinnwha</string>
     <string name="repeat_password">Repeat the password</string>
     <string name="passwords_mismatch">Mismatching passwords</string>
     <string name="about">About</string>
     <string name="app_version">Version %s</string>
-    <string name="check_for_updates">Check for updates: This checks for newer GitHub release. If you installed Futon from a store, better use the store\'s client for this.</string>
+    <string name="check_for_updates">Check for updates: This checks for newer GitHub release. If you installed Pinnwha from a store, better use the store\'s client for this.</string>
     <string name="no_update_available">No updates available</string>
     <string name="right_to_left">Right-to-left</string>
     <string name="create_category">New category</string>
@@ -335,7 +335,7 @@
     <string name="import_completed_hint">You can delete the original file from storage to save space</string>
     <string name="import_will_start_soon">Import will start soon</string>
     <string name="feed">Feed</string>
-    <string name="manga_error_description_pattern">Error details:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Try to &lt;a href="%2$s"&gt;open manga in a web browser&lt;/a&gt; to ensure it is available on its source&lt;br&gt;2. Make sure you are using the &lt;a href="futon://about"&gt;latest version of Futon&lt;/a&gt;&lt;br&gt;3. If it is available, send an error report to the developers.</string>
+    <string name="manga_error_description_pattern">Error details:&lt;br&gt;&lt;tt&gt;%1$s&lt;/tt&gt;&lt;br&gt;&lt;br&gt;1. Try to &lt;a href="%2$s"&gt;open manga in a web browser&lt;/a&gt; to ensure it is available on its source&lt;br&gt;2. Make sure you are using the &lt;a href="pinnwha://about"&gt;latest version of Pinnwha&lt;/a&gt;&lt;br&gt;3. If it is available, send an error report to the developers.</string>
     <string name="history_shortcuts">Show recent manga shortcuts</string>
     <string name="history_shortcuts_summary">Make recent manga available by long pressing on application icon</string>
     <string name="reader_control_ltr_summary">Do not adjust the page switching direction to the reader mode, e. g. pressing the right key always switches to the next page. This option affects only hardware input devices</string>
@@ -675,7 +675,7 @@
     <string name="show_pages_thumbs">Show pages thumbnails</string>
     <string name="show_pages_thumbs_summary">Enable the \"Pages\" tab on the details screen</string>
     <string name="error_no_data_received">No data was received from server</string>
-    <string name="unsupported_backup_message">Please select a proper Futon backup file</string>
+    <string name="unsupported_backup_message">Please select a proper Pinnwha backup file</string>
     <string name="list_ellipsize_pattern" translatable="false">(+%d)</string>
     <!-- Short hours format pattern -->
     <string name="hours_short">%d h</string>
@@ -734,8 +734,8 @@
     <string name="chapters_read">Chapters read</string>
     <string name="chapters_left">Chapters left</string>
     <string name="external_source">External/plugin</string>
-    <string name="plugin_incompatible">Incompatible plugin or internal error. Make sure you are using the latest version of the plugin and Futon</string>
-    <string name="plugin_incompatible_with_cause">Plugin error: %s\n Make sure you are using the latest version of the plugin and Futon</string>
+    <string name="plugin_incompatible">Incompatible plugin or internal error. Make sure you are using the latest version of the plugin and Pinnwha</string>
+    <string name="plugin_incompatible_with_cause">Plugin error: %s\n Make sure you are using the latest version of the plugin and Pinnwha</string>
     <string name="connection_ok">Connection is OK</string>
     <string name="invalid_proxy_configuration">Invalid proxy configuration</string>
     <string name="show_quick_filters">Show quick filters</string>
@@ -841,7 +841,7 @@
     <string name="send_backups_telegram">Send backups in Telegram</string>
     <string name="test_connection">Test connection</string>
     <string name="telegram_chat_id_summary">Enter the chat ID where backups should be sent</string>
-    <string name="open_telegram_bot_summary">Press to open chat with Futon Backup Bot</string>
+    <string name="open_telegram_bot_summary">Press to open chat with Pinnwha Backup Bot</string>
     <string name="clear_database">Clear database</string>
     <string name="clear_database_summary">Delete information about manga that is not used</string>
     <string name="enable_all_sources">Enable all manga sources</string>
@@ -873,10 +873,10 @@
     <string name="search_disabled_sources">Search through disabled sources</string>
     <string name="error_details">Error details</string>
     <string name="error_disclaimer_manga">Try to open manga in a web browser to ensure it is available on its source.</string>
-    <string name="error_disclaimer_app_outdated">It looks like your version of Futon is out of date. Please install the latest version to get all available fixes.</string>
+    <string name="error_disclaimer_app_outdated">It looks like your version of Pinnwha is out of date. Please install the latest version to get all available fixes.</string>
     <string name="error_disclaimer_report">You can submit a bug report to the developers. This will help us investigate and fix the issue.</string>
     <string name="link_to_manga_on_s">Link to manga on %s</string>
-    <string name="link_to_manga_in_app">Link to manga in Futon</string>
+    <string name="link_to_manga_in_app">Link to manga in Pinnwha</string>
     <string name="clear_browser_data">Clear browser data</string>
     <string name="clear_browser_data_summary">Clear browser data such as cache and cookies. Warning: Authorization in manga sources may become invalid</string>
     <string name="no_write_permission_to_file">Does not have permission to write a file</string>
@@ -927,7 +927,30 @@
     <string name="discord_token_hint">Paste your Discord Token here</string>
     <string name="discord_rpc_summary">Show your reading status on Discord</string>
     <string name="obtain">Obtain</string>
-    <string name="discord_rpc_description">Reading manga on Futon - a manga reader app</string>
+    <string name="discord_rpc_description">Reading manga on Pinnwha - a manga reader app</string>
+    <string name="discord_rpc_app_name" translatable="false">Pinnwha</string>
+    <string name="discord_activity_type">Activity type</string>
+    <string name="discord_activity_watching">Watching</string>
+    <string name="discord_activity_playing">Playing</string>
+    <string name="discord_presence_channel_name">Discord Rich Presence</string>
+    <string name="discord_presence_notif_title">Discord Presence active</string>
+    <string name="discord_presence_stop">Stop</string>
+    <string name="discord_state_browsing_library">Browsing library</string>
+    <string name="discord_state_exploring">Exploring manhwa</string>
+    <string name="discord_state_searching">Searching titles</string>
+    <string name="discord_app_id_title">Custom Application ID</string>
+    <string name="discord_app_id_summary">Optional: use your own Discord Developer App ID named Pinnwha</string>
+    <string name="discord_app_id_hint">Default: %s</string>
+    <string name="discord_preview_header_watching">Watching %s</string>
+    <string name="discord_preview_header_playing">Playing %s</string>
+    <string name="discord_preview_status_connected">Connected</string>
+    <string name="discord_preview_status_disconnected">Not connected</string>
+    <string name="discord_preview_status_disabled">Disabled</string>
+    <string name="discord_preview_sample_title">Omniscient Reader\'s Viewpoint</string>
+    <string name="discord_preview_sample_chapter">Chapter 21 of 100</string>
+    <string name="discord_preview_elapsed">04:12 elapsed</string>
+    <string name="discord_preview_button_source">Read on Ikiru</string>
+    <string name="chapter_d">Chapter %d</string>
     <string name="reading_s">Reading %s</string>
     <string name="read_on_s">Read on %s</string>
     <string name="rpc_skip_nsfw_summary">Do not use RPC for adult content</string>
@@ -1028,7 +1051,7 @@
     <string name="onboarding_back">Back</string>
     <string name="onboarding_get_started">Get Started</string>
     <string name="onboarding_page1_badge">FREE &amp; OPEN SOURCE</string>
-    <string name="onboarding_page1_title">Welcome to Futon</string>
+    <string name="onboarding_page1_title">Welcome to Pinnwha</string>
     <string name="onboarding_page1_subtitle">Your modern, unified manga and light novel reader for Android.</string>
     <string name="onboarding_page1_feature1">Ad-free, fast, and battery-friendly reading</string>
     <string name="onboarding_page1_feature2">Offline downloads &amp; background chapter updates</string>
@@ -1054,7 +1077,7 @@
     <string name="onboarding_page4_feature2">Organize favorites into custom categories</string>
     <string name="onboarding_page4_feature3">Tap Get Started below to begin your journey</string>
     <string name="about_onboarding">Replay Intro Walkthrough</string>
-    <string name="about_onboarding_summary">Learn how to use Futon, dual modes, and source extensions</string>
+    <string name="about_onboarding_summary">Learn how to use Pinnwha, dual modes, and source extensions</string>
     <string name="spotlight_switcher_tag">Use this to switch between manga and novels</string>
     <string name="spotlight_switcher_got_it">Got it</string>
     <string name="e_ink">E-Ink</string>
@@ -1136,4 +1159,128 @@
     <string name="exclude_nsfw_from_shortcuts_summary">Adult manga will not appear in the shortcut menu shown when you long press the app icon</string>
     <string name="update_removed">Update removed</string>
     <string name="recently_read_manga">Recently read manga</string>
+
+    <!-- Pinnwha AI Settings -->
+    <string name="pinnwha_ai">Pinnwha AI</string>
+    <string name="pinnwha_ai_summary">Translate panels, anti-spoiler recaps, and AI vibe recommendations using your API key</string>
+    <string name="ai_enable_title">Enable Pinnwha AI</string>
+    <string name="ai_provider_title">AI provider</string>
+    <string name="ai_provider_gemini">Google Gemini</string>
+    <string name="ai_provider_openai">OpenAI</string>
+    <string name="ai_provider_openrouter">OpenRouter</string>
+    <string name="ai_provider_anthropic">Anthropic Claude</string>
+    <string name="ai_provider_custom">Custom (OpenAI-Compatible)</string>
+    <string name="ai_api_key_title">API key</string>
+    <string name="ai_api_key_hint">Paste your provider API key</string>
+    <string name="ai_api_key_not_set">Not set — tap to enter API key</string>
+    <string name="ai_model_title">Model name</string>
+    <string name="ai_base_url_title">Base URL</string>
+    <string name="ai_target_language_title">Output &amp; translation language</string>
+    <string name="ai_custom_language_title">Custom output language / style</string>
+    <string name="ai_custom_language_hint">e.g. Bahasa Indonesia santai, Jawa, English (US)</string>
+    <string name="ai_custom_language_not_set">Tap to type custom language or tone</string>
+    <string name="ai_recap_key_events_section">Key plot events so far</string>
+    <string name="ai_recap_language_button">Lang: %s</string>
+    <string name="ai_test_connection">Test AI connection</string>
+    <string name="ai_test_connection_summary">Send a quick ping to verify your key, model, and endpoint</string>
+    <string name="ai_testing_connection">Testing connection…</string>
+    <string name="ai_test_success_title">Connection successful</string>
+    <string name="ai_test_success_message">Provider: %1$s\nModel: %2$s\nLatency: %3$d ms\nReply: %4$s</string>
+    <string name="ai_test_failed_title">Connection failed</string>
+    <string name="ai_quota_category">Usage &amp; daily guard</string>
+    <string name="ai_daily_limit_title">Daily AI request limit</string>
+    <string name="ai_daily_limit_dialog">Maximum AI requests per day (set 0 for unlimited).</string>
+    <string name="ai_daily_limit_summary">%d requests per day</string>
+    <string name="ai_daily_limit_unlimited">Unlimited daily requests</string>
+    <string name="ai_usage_today_title">Today\'s AI usage</string>
+    <string name="ai_usage_today_limited">%1$d / %2$d requests today (tap to reset)</string>
+    <string name="ai_usage_today_unlimited">%d requests today (tap to reset)</string>
+    <string name="ai_configure_action">Configure</string>
+
+    <!-- AI Panel / Bubble Translator -->
+    <string name="ai_translate_page">AI Translate</string>
+    <string name="ai_translating_page">Translating panel…</string>
+    <string name="ai_translated_badge">AI Translated (%d)</string>
+    <string name="ai_view_transcript">Transcript</string>
+    <string name="ai_hide_overlay">Hide</string>
+    <string name="ai_retranslate">Re-translate</string>
+    <string name="ai_copy_all">Copy all</string>
+    <string name="ai_copied">Copied to clipboard</string>
+    <string name="ai_no_bubbles_found">No speech bubbles detected on this page</string>
+    <string name="ai_transcript_title">Page translation transcript</string>
+    <string name="ai_cached_badge">Cached</string>
+    <string name="ai_fresh_badge">Live</string>
+
+    <!-- AI Story Recap -->
+    <string name="ai_story_recap">AI Story Recap</string>
+    <string name="ai_recap_subtitle_chapter">Anti-spoiler recap up to %s</string>
+    <string name="ai_recap_subtitle_premise">Spoiler-free premise overview</string>
+    <string name="ai_recap_generating">Building anti-spoiler recap…</string>
+    <string name="ai_recap_story_section">Previously on this series</string>
+    <string name="ai_recap_characters_section">Character tracker</string>
+    <string name="ai_recap_cliffhanger_section">Where things stand</string>
+    <string name="ai_recap_refresh">Regenerate</string>
+
+    <!-- AI Vibe Discovery -->
+    <string name="ai_vibe_discovery">AI Vibe Discovery</string>
+    <string name="ai_vibe_subtitle">Describe the mood, tropes, or MC energy you want — then search active sources directly</string>
+    <string name="ai_vibe_prompt_hint">e.g. cold regressor MC climbs a deadly tower with smart strategy, slow-burn romance</string>
+    <string name="ai_vibe_find_button">Find Manhwa</string>
+    <string name="ai_vibe_from_favorites_button">Match My Favorites &amp; History</string>
+    <string name="ai_vibe_searching">Analyzing your vibe…</string>
+    <string name="ai_vibe_search_in_sources">Search in active sources</string>
+    <string name="ai_vibe_empty_prompt">Enter a vibe or pick a preset first</string>
+    <string name="ai_vibe_no_library_data">Read or favorite a few series first to use library taste matching</string>
+    <string name="ai_vibe_match_percent">%d%% match</string>
+    <string name="ai_vibe_chip_regression">OP Regression</string>
+    <string name="ai_vibe_chip_murim">Murim Swordsman</string>
+    <string name="ai_vibe_chip_villainess">Smart Villainess</string>
+    <string name="ai_vibe_chip_psychological">Psychological Mind Games</string>
+    <string name="ai_vibe_chip_dark_fantasy">Dark Tower Fantasy</string>
+
+    <!-- Streak, Achievements & Wrapped -->
+    <string name="streak_and_achievements">Streak &amp; Wrapped</string>
+    <string name="current_streak_days">%d day streak</string>
+    <string name="best_streak_days">Best streak: %d days</string>
+    <string name="active_today">Active today</string>
+    <string name="streak_keep_alive">Read a chapter today to keep your streak</string>
+    <string name="generate_wrapped_card">Pinnwha Wrapped Card</string>
+    <string name="wrapped_card_title">Pinnwha Wrapped</string>
+    <string name="wrapped_share">Share PNG</string>
+    <string name="wrapped_save_gallery">Save to Pictures</string>
+    <string name="wrapped_saved_gallery">Saved Wrapped card to Pictures/Pinnwha</string>
+    <string name="achievements_unlocked_progress">%1$d / %2$d badges unlocked</string>
+    <string name="total_reading_hours">%.1f hrs</string>
+    <string name="total_pages_read">%d pages</string>
+    <string name="total_series_read">%d series</string>
+    <string name="top_genre_label">Top genre: %s</string>
+    <string name="top_manga_label">Top read: %s</string>
+    <string name="pinnwha_wrapped_subtitle">Reading Journey Summary</string>
+    <string name="achievement_unlocked_on">Unlocked %s</string>
+    <string name="fix_broken_sources">Fix broken sources</string>
+    <string name="auto_replace_source">Auto-replace (most complete)</string>
+    <string name="manual_choose_source">Choose source manually</string>
+    <string name="replace_mode_dialog_title">Choose source replacement mode</string>
+    <string name="replace_mode_dialog_message">You can automatically search for the healthiest, most complete source while keeping reading history, or pick manually.</string>
+    <string name="library_fix_title">Fix broken sources in library</string>
+    <string name="library_fix_scanning">Checking %1$d / %2$d titles… (%3$d broken found)</string>
+    <string name="library_fix_scan_all">All favorites</string>
+    <string name="library_fix_scan_category">Current category</string>
+    <string name="library_fix_none_found">All %d checked library titles loaded cleanly.</string>
+    <string name="library_fix_found_count">%1$d broken or missing titles found (of %2$d checked)</string>
+    <string name="library_fix_migrating">Migrating %1$d / %2$d: %3$s…</string>
+    <string name="library_fix_summary">Auto-migration finished: %1$d replaced with complete sources (reading history preserved), %2$d failed.</string>
+    <string name="library_fix_manual_remaining">Choose manually for %d remaining</string>
+    <string name="library_fix_select_at_least_one">Select at least one title first</string>
+    <string name="auto_fix_searching">Finding complete working source…</string>
+    <string name="auto_fix_success_detail">Moved to %1$s (%2$d ch) • history kept</string>
+    <string name="auto_fix_no_match">No complete replacement found automatically. Try manual search.</string>
+    <string name="reason_source_missing">Source missing / removed</string>
+    <string name="reason_source_broken">Source broken</string>
+    <string name="reason_source_disabled">Source disabled</string>
+    <string name="reason_source_down">Server down / unreachable</string>
+    <string name="reason_title_not_found">Title 404 / removed</string>
+    <string name="reason_no_chapters">No chapters</string>
+    <string name="reason_load_failed">Load error</string>
+    <string name="progress_chapters_fmt">%1$d%% read (%2$d ch)</string>
 </resources>

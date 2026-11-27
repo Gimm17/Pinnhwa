@@ -93,8 +93,22 @@
 			android:layout_marginTop="24dp"
 			android:insetTop="0dp"
 			android:insetBottom="0dp"
-			android:minHeight="64dp"
-			android:text="@string/manga_unavailable_search_alternatives"
+			android:minHeight="56dp"
+			android:text="@string/auto_replace_source"
+			app:icon="@drawable/ic_stat_auto_fix"
+			app:iconGravity="textStart"
+			app:shapeAppearance="?shapeAppearanceCornerLarge" />
+
+		<com.google.android.material.button.MaterialButton
+			android:id="@+id/button_manual"
+			style="?attr/materialButtonOutlinedStyle"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="10dp"
+			android:insetTop="0dp"
+			android:insetBottom="0dp"
+			android:minHeight="52dp"
+			android:text="@string/manual_choose_source"
 			app:icon="@drawable/ic_replace"
 			app:iconGravity="textStart"
 			app:shapeAppearance="?shapeAppearanceCornerLarge" />
@@ -105,7 +119,7 @@
 			android:layout_width="wrap_content"
 			android:layout_height="wrap_content"
 			android:layout_gravity="center_horizontal"
-			android:layout_marginTop="10dp"
+			android:layout_marginTop="8dp"
 			android:text="@string/close" />
 
 	</LinearLayout>

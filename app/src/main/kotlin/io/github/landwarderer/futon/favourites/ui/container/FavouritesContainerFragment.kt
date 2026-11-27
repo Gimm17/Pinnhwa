@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.tabs.TabLayoutMediator
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.landwarderer.futon.R
+import io.github.landwarderer.futon.alternatives.ui.LibrarySourceFixSheet
 import io.github.landwarderer.futon.core.nav.router
 import io.github.landwarderer.futon.core.ui.BaseFragment
 import io.github.landwarderer.futon.core.ui.util.ActionModeListener
@@ -29,6 +30,7 @@ import io.github.landwarderer.futon.core.util.ext.setTabsEnabled
 import io.github.landwarderer.futon.core.util.ext.setTextAndVisible
 import io.github.landwarderer.futon.databinding.FragmentFavouritesContainerBinding
 import io.github.landwarderer.futon.databinding.ItemEmptyStateBinding
+import io.github.landwarderer.futon.favourites.ui.list.FavouritesListFragment
 
 @AndroidEntryPoint
 class FavouritesContainerFragment : BaseFragment<FragmentFavouritesContainerBinding>(),
@@ -62,7 +64,13 @@ class FavouritesContainerFragment : BaseFragment<FragmentFavouritesContainerBind
 		actionModeDelegate.addListener(this)
 		viewModel.categories.observe(viewLifecycleOwner, pagerAdapter)
 		viewModel.isEmpty.observe(viewLifecycleOwner, ::onEmptyStateChanged)
-		addMenuProvider(FavouritesContainerMenuProvider(router))
+		addMenuProvider(
+			FavouritesContainerMenuProvider(router) {
+				val currentCategory = (findCurrentFragment() as? FavouritesListFragment)?.categoryId
+					?: FavouritesListFragment.NO_ID
+				LibrarySourceFixSheet.show(childFragmentManager, currentCategory)
+			},
+		)
 		viewModel.onActionDone.observeEvent(viewLifecycleOwner, ReversibleActionObserver(binding.pager))
 	}
 

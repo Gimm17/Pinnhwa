@@ -9,6 +9,7 @@ import io.github.landwarderer.futon.core.nav.AppRouter
 
 class FavouritesContainerMenuProvider(
 	private val router: AppRouter,
+	private val onFixBrokenClick: () -> Unit,
 ) : MenuProvider {
 
 	override fun onCreateMenu(menu: Menu, menuInflater: MenuInflater) {
@@ -17,6 +18,10 @@ class FavouritesContainerMenuProvider(
 
 	override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
 		when (menuItem.itemId) {
+			R.id.action_fix_broken -> {
+				onFixBrokenClick()
+			}
+
 			R.id.action_manage -> {
 				router.openFavoriteCategories()
 			}

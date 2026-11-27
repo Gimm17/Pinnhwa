@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import io.github.landwarderer.futon.R
+import io.github.landwarderer.futon.alternatives.domain.AutoFixUseCase
 import io.github.landwarderer.futon.bookmarks.domain.BookmarksRepository
 import io.github.landwarderer.futon.core.model.getPreferredBranch
 import io.github.landwarderer.futon.core.model.isNsfw
@@ -12,6 +13,7 @@ import io.github.landwarderer.futon.core.prefs.AppSettings
 import io.github.landwarderer.futon.core.prefs.ListMode
 import io.github.landwarderer.futon.core.prefs.TriStateOption
 import io.github.landwarderer.futon.core.ui.util.ReversibleAction
+import io.github.landwarderer.futon.core.util.ext.MutableEventFlow
 import io.github.landwarderer.futon.core.util.ext.call
 import io.github.landwarderer.futon.core.util.ext.computeSize
 import io.github.landwarderer.futon.details.data.MangaDetails
@@ -76,6 +78,7 @@ class DetailsViewModel @Inject constructor(
 	private val detailsLoadUseCase: DetailsLoadUseCase,
 	private val progressUpdateUseCase: ProgressUpdateUseCase,
 	private val readingTimeUseCase: ReadingTimeUseCase,
+	private val autoFixUseCase: AutoFixUseCase,
 	statsRepository: StatsRepository,
 ) : ChaptersPagesViewModel(
 	settings = settings,
@@ -115,6 +118,8 @@ class DetailsViewModel @Inject constructor(
 		.stateIn(viewModelScope + Dispatchers.IO, SharingStarted.Eagerly, false)
 
 	val remoteManga = MutableStateFlow<Manga?>(null)
+	val onMangaMigrated = MutableEventFlow<AutoFixUseCase.AutoFixResult>()
+	val onAutoFixNotFound = MutableEventFlow<Manga>()
 
 	val historyInfo: StateFlow<HistoryInfo> = combine(
 		mangaDetails,
@@ -215,6 +220,25 @@ class DetailsViewModel @Inject constructor(
 	fun reload() {
 		loadingJob.cancel()
 		loadingJob = doLoad(force = true)
+	}
+
+	fun autoReplaceSource() {
+		val target = getMangaOrNull() ?: return
+		launchLoadingJob(Dispatchers.IO) {
+			runCatchingCancellable {
+				autoFixUseCase.findAndMigrate(target, skipIfHealthy = false)
+			}.onSuccess { result ->
+				if (result.newManga != null) {
+					onMangaMigrated.call(result)
+				}
+			}.onFailure { err ->
+				if (err is AutoFixUseCase.NoAlternativesException) {
+					onAutoFixNotFound.call(target)
+				} else {
+					errorEvent.call(err)
+				}
+			}
+		}
 	}
 
 	fun updateScrobbling(index: Int, rating: Float, status: ScrobblingStatus?) {

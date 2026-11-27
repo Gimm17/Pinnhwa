@@ -48,8 +48,16 @@ class MangaUnavailableDialog private constructor(
 			}
 		}
 
-		fun setOnAlternativesClickListener(listener: Runnable) = apply {
+		fun setOnAutoReplaceClickListener(listener: Runnable) = apply {
 			binding.button1.setOnClickListener {
+				val dialog = binding.root.tag as DialogInterface
+				dialog.dismiss()
+				listener.run()
+			}
+		}
+
+		fun setOnAlternativesClickListener(listener: Runnable) = apply {
+			binding.buttonManual.setOnClickListener {
 				val dialog = binding.root.tag as DialogInterface
 				dialog.dismiss()
 				listener.run()

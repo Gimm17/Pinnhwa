@@ -11,7 +11,9 @@ import androidx.fragment.app.viewModels
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.landwarderer.futon.R
+import io.github.landwarderer.futon.alternatives.ui.LibrarySourceFixSheet
 import io.github.landwarderer.futon.core.nav.AppRouter
+import io.github.landwarderer.futon.core.nav.router
 import io.github.landwarderer.futon.core.ui.list.ListSelectionController
 import io.github.landwarderer.futon.core.util.ext.sortedByOrdinal
 import io.github.landwarderer.futon.core.util.ext.withArgs
@@ -93,6 +95,29 @@ class FavouritesListFragment : MangaListFragment(), PopupMenu.OnMenuItemClickLis
 						viewModel.markAsRead(itemsSnapshot)
 						mode?.finish()
 					}.show()
+				true
+			}
+
+			R.id.action_replace_source -> {
+				val itemsSnapshot = selectedItems.toList()
+				if (itemsSnapshot.isEmpty()) return false
+				MaterialAlertDialogBuilder(context ?: return false)
+					.setTitle(R.string.replace_mode_dialog_title)
+					.setMessage(R.string.replace_mode_dialog_message)
+					.setPositiveButton(R.string.auto_replace_source) { _, _ ->
+						LibrarySourceFixSheet.showForSelection(parentFragmentManager, itemsSnapshot)
+						mode?.finish()
+					}
+					.setNeutralButton(R.string.manual_choose_source) { _, _ ->
+						if (itemsSnapshot.size == 1) {
+							router.openAlternatives(itemsSnapshot.first())
+						} else {
+							router.openSourceReplacement(itemsSnapshot)
+						}
+						mode?.finish()
+					}
+					.setNegativeButton(android.R.string.cancel, null)
+					.show()
 				true
 			}
 

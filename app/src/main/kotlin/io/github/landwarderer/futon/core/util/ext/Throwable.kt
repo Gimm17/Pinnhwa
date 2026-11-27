@@ -25,6 +25,7 @@ import io.github.landwarderer.futon.core.exceptions.CloudFlareException
 import io.github.landwarderer.futon.core.exceptions.CloudFlareProtectedException
 import io.github.landwarderer.futon.core.exceptions.EmptyHistoryException
 import io.github.landwarderer.futon.core.exceptions.EmptyMangaException
+import io.github.landwarderer.futon.details.ui.pager.EmptyMangaReason
 import io.github.landwarderer.futon.core.exceptions.IncompatiblePluginException
 import io.github.landwarderer.futon.core.exceptions.InteractiveActionRequiredException
 import io.github.landwarderer.futon.core.exceptions.NoDataReceivedException
@@ -178,6 +179,34 @@ fun Throwable.isContentNotFound(): Boolean = generateSequence(this) { it.cause?.
             else -> false
         }
     }
+
+/**
+ * Whether this error indicates the manga or its entire source is gone, dead, or no longer supported
+ * (404, 410, 521-526, dead DNS/SSL, missing parser, or empty chapters), so the user should be
+ * offered automatic/manual source migration.
+ */
+fun Throwable.isSourceOrMangaUnavailable(): Boolean {
+    if (isContentNotFound()) return true
+    return generateSequence(this) { it.cause?.takeIf { c -> c !== it } }
+        .take(32)
+        .any { e ->
+            when (e) {
+                is UnsupportedSourceException,
+                is java.net.UnknownHostException,
+                is javax.net.ssl.SSLException,
+                is java.security.cert.CertPathValidatorException -> true
+
+                is EmptyMangaException -> e.reason == EmptyMangaReason.NO_CHAPTERS
+
+                is HttpException -> e.response.code in UNAVAILABLE_HTTP_CODES
+                is HttpStatusException -> e.statusCode in UNAVAILABLE_HTTP_CODES
+                is eu.kanade.tachiyomi.network.HttpException -> e.code in UNAVAILABLE_HTTP_CODES
+                else -> false
+            }
+        }
+}
+
+private val UNAVAILABLE_HTTP_CODES = setOf(404, 410, 500, 502, 503, 504, 521, 522, 523, 525, 526)
 
 /** Walks the exception cause chain and returns the first [CloudFlareException] found, or `null`. */
 fun Throwable.findCloudFlareException(): CloudFlareException? =

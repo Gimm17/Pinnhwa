@@ -59,6 +59,11 @@ class DetailsMenuProvider(
 	override fun onMenuItemSelected(menuItem: MenuItem): Boolean {
 		val manga = viewModel.getMangaOrNull() ?: return false
 		when (menuItem.itemId) {
+			R.id.action_ai_recap -> {
+				val chapterId = viewModel.historyInfo.value.history?.chapterId ?: 0L
+				router.showAiRecapSheet(manga, chapterId)
+			}
+
 			R.id.action_share -> {
 				router.showShareDialog(manga)
 			}
@@ -93,7 +98,18 @@ class DetailsMenuProvider(
 			}
 
 			R.id.action_replace_source -> {
-				router.openSourceReplacement(listOf(manga))
+				buildAlertDialog(activity) {
+					setTitle(R.string.replace_mode_dialog_title)
+					setMessage(R.string.replace_mode_dialog_message)
+					setPositiveButton(R.string.auto_replace_source) { _, _ ->
+						Snackbar.make(snackbarHost, R.string.auto_fix_searching, Snackbar.LENGTH_LONG).show()
+						viewModel.autoReplaceSource()
+					}
+					setNeutralButton(R.string.manual_choose_source) { _, _ ->
+						router.openAlternatives(manga)
+					}
+					setNegativeButton(android.R.string.cancel, null)
+				}.show()
 			}
 
 			R.id.action_stats -> {

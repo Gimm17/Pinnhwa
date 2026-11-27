@@ -14,9 +14,9 @@ import io.github.landwarderer.futon.core.nav.router
 import io.github.landwarderer.futon.core.prefs.SourceSettings
 import io.github.landwarderer.futon.core.util.ext.findCloudFlareException
 import io.github.landwarderer.futon.core.util.ext.getDisplayMessage
-import io.github.landwarderer.futon.core.util.ext.isContentNotFound
 import io.github.landwarderer.futon.core.util.ext.isNetworkError
 import io.github.landwarderer.futon.core.util.ext.isSerializable
+import io.github.landwarderer.futon.core.util.ext.isSourceOrMangaUnavailable
 import org.koitharu.kotatsu.parsers.exception.NotFoundException
 import org.koitharu.kotatsu.parsers.exception.ParseException
 import org.koitharu.kotatsu.parsers.model.Manga
@@ -51,9 +51,9 @@ class DetailsErrorObserver(
 	private var isAutoResolveAttempted = false
 
 	override suspend fun emit(value: Throwable) {
-		// A title that is gone from its source is a dead end, so ask up front whether
-		// to go looking for it on another source.
-		val missingManga = viewModel.getMangaOrNull()?.takeIf { !it.isLocal && value.isContentNotFound() }
+		// A title whose source is gone/down/broken (404, 521, missing source, SSL, dead host) is a
+		// dead end, so offer automatic or manual migration while keeping reading history.
+		val missingManga = viewModel.getMangaOrNull()?.takeIf { !it.isLocal && value.isSourceOrMangaUnavailable() }
 		if (missingManga != null && showUnavailableDialog(missingManga)) {
 			return
 		}
@@ -115,6 +115,10 @@ class DetailsErrorObserver(
 		}
 		val router = activity.router
 		unavailableDialog = MangaUnavailableDialog.Builder(activity, manga)
+			.setOnAutoReplaceClickListener {
+				Snackbar.make(host, R.string.auto_fix_searching, Snackbar.LENGTH_LONG).show()
+				viewModel.autoReplaceSource()
+			}
 			.setOnAlternativesClickListener { router.openAlternatives(manga) }
 			.create()
 			.also { it.show() }

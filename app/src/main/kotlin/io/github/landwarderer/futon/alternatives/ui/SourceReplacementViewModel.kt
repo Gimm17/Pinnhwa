@@ -59,8 +59,14 @@ class SourceReplacementViewModel @Inject constructor(
 		?.takeIf(List<Manga>::isNotEmpty)
 		?: listOf(savedStateHandle.require<ParcelableManga>(AppRouter.KEY_MANGA).manga)
 	private val originSource = requestedManga.first().source
-	private var mangaQueue = requestedManga.filter { it.source.name == originSource.name }
-	private val originalSourceNames = setOf(originSource.name)
+	private val isMixedSourceBatch = requestedManga.mapTo(HashSet()) { it.source.name }.size > 1
+	private var mangaQueue = if (isMixedSourceBatch) {
+		requestedManga.distinctBy(Manga::id)
+	} else {
+		requestedManga.filter { it.source.name == originSource.name }
+	}
+	private val originalSourceNames: Set<String>
+		get() = setOf(manga.source.name)
 	private var currentIndex = (savedStateHandle.get<Int>(AppRouter.KEY_INDEX) ?: 0)
 		.coerceIn(mangaQueue.indices)
 
@@ -332,7 +338,7 @@ class SourceReplacementViewModel @Inject constructor(
 		val rankedSourceNames = ranked.mapTo(hashSetOf()) { it.source.name }
 		val sampleSize = replacementPlans.value.firstOrNull()?.total ?: mangaQueue.size.coerceAtMost(25)
 		val other = alternativesUseCase.getCandidateSources(
-			ref = originSource,
+			ref = manga.source,
 			sourceScope = sourceScope.value,
 			sameLanguageOnly = true,
 		)
@@ -394,18 +400,26 @@ class SourceReplacementViewModel @Inject constructor(
 				}
 				val sourceManga = mangaDataRepository.findAllMangaBySource(originSource)
 				if (!queueInitialized) {
-					val libraryManga = mangaDataRepository.findLibraryMangaBySource(originSource)
-					mangaQueue = (requestedManga.filter { it.source.name == originSource.name } + libraryManga)
-						.distinctBy(Manga::id)
+					if (isMixedSourceBatch) {
+						mangaQueue = requestedManga.distinctBy(Manga::id)
+					} else {
+						val libraryManga = mangaDataRepository.findLibraryMangaBySource(originSource)
+						mangaQueue = (requestedManga.filter { it.source.name == originSource.name } + libraryManga)
+							.distinctBy(Manga::id)
+					}
 					queueInitialized = true
 				}
 				_replacementSummary.value = null
-				val initial = requestedManga.first { it.source.name == originSource.name }
+				val initial = requestedManga.firstOrNull { it.id in mangaQueue.mapTo(HashSet(), Manga::id) } ?: mangaQueue.first()
 				currentIndex = mangaQueue.indexOfFirst { it.id == initial.id }.coerceAtLeast(0)
 				_currentManga.value = mangaQueue[currentIndex]
 				_queueSize.value = mangaQueue.size
 				_queuePosition.value = currentIndex + 1
-				val comparisonPool = (mangaQueue + sourceManga).distinctBy(Manga::id)
+				val comparisonPool = if (isMixedSourceBatch) {
+					mangaQueue
+				} else {
+					(mangaQueue + sourceManga).distinctBy(Manga::id)
+				}
 				val plans = replacementPlanner(
 					manga = comparisonPool,
 					sourceScope = sourceScope.value,

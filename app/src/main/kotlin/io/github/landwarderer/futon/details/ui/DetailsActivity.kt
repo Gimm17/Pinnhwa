@@ -175,6 +175,21 @@ class DetailsActivity :
 		viewModel.mangaDetails.filterNotNull().observe(this, ::onMangaUpdated)
 		viewModel.coverUrl.observe(this, ::loadCover)
 		viewModel.onMangaRemoved.observeEvent(this, ::onMangaRemoved)
+		viewModel.onMangaMigrated.observeEvent(this) { result ->
+			val target = result.newManga ?: return@observeEvent
+			val msg = getString(
+				R.string.auto_fix_success_detail,
+				target.source.getTitle(this),
+				result.newChaptersCount,
+			)
+			Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+			router.openDetails(target)
+			finishAfterTransition()
+		}
+		viewModel.onAutoFixNotFound.observeEvent(this) { missingManga ->
+			Toast.makeText(this, R.string.auto_fix_no_match, Toast.LENGTH_LONG).show()
+			router.openAlternatives(missingManga)
+		}
 		viewModel.onError
 			.filterNot { appRouter.isChapterPagesSheetShown() }
 			.observeEvent(this, DetailsErrorObserver(this, viewModel, exceptionResolver))
