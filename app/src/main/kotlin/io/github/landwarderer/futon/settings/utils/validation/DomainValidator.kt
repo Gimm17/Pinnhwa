@@ -1,7 +1,7 @@
 package io.github.landwarderer.futon.settings.utils.validation
 
-import okhttp3.HttpUrl
 import io.github.landwarderer.futon.R
+import io.github.landwarderer.futon.core.parser.SourceDomainOverrides
 import io.github.landwarderer.futon.core.util.EditTextValidator
 
 class DomainValidator : EditTextValidator() {
@@ -20,15 +20,6 @@ class DomainValidator : EditTextValidator() {
 
 	companion object {
 
-		fun isValidDomain(value: String): Boolean = runCatching {
-			require(value.isNotEmpty())
-			val parts = value.split(':')
-			require(parts.size <= 2)
-			val urlBuilder = HttpUrl.Builder()
-			urlBuilder.host(parts.first())
-			if (parts.size == 2) {
-				urlBuilder.port(parts[1].toInt())
-			}
-		}.isSuccess
+		fun isValidDomain(value: String): Boolean = SourceDomainOverrides.isValidDomain(value)
 	}
 }

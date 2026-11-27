@@ -11,6 +11,7 @@ import io.github.landwarderer.futon.R
 import io.github.landwarderer.futon.core.parser.EmptyMangaRepository
 import io.github.landwarderer.futon.core.parser.MangaRepository
 import io.github.landwarderer.futon.core.parser.ParserMangaRepository
+import io.github.landwarderer.futon.core.parser.SourceDomainOverrides
 import io.github.landwarderer.futon.core.util.ext.printStackTraceDebug
 import io.github.landwarderer.futon.mihon.MihonMangaRepository
 import io.github.landwarderer.futon.settings.utils.AutoCompleteTextViewPreference
@@ -40,12 +41,13 @@ private fun PreferenceFragmentCompat.addPreferencesFromMihonRepository(repositor
 
 private fun PreferenceFragmentCompat.addPreferencesFromParserRepository(repository: ParserMangaRepository) {
 	addPreferencesFromResource(R.xml.pref_source_parser)
-	val configKeys = repository.getConfigKeys()
+	val configKeys = repository.getConfigKeys().distinctBy { it.key }
 	val screen = preferenceScreen
 	for (key in configKeys) {
 		val preference: Preference = when (key) {
 			is ConfigKey.Domain -> {
-				val presetValues = key.presetValues
+				val defaultDomain = SourceDomainOverrides.getDefaultDomain(repository.source.name, key.defaultValue)
+				val presetValues = SourceDomainOverrides.getMirrors(repository.source.name, key.presetValues)
 				if (presetValues.size <= 1) {
 					EditTextPreference(screen.context)
 				} else {
@@ -53,11 +55,11 @@ private fun PreferenceFragmentCompat.addPreferencesFromParserRepository(reposito
 						entries = presetValues.toStringArray()
 					}
 				}.apply {
-					summaryProvider = EditTextDefaultSummaryProvider(key.defaultValue)
+					summaryProvider = EditTextDefaultSummaryProvider(defaultDomain)
 					setOnBindEditTextListener(
 						EditTextBindListener(
 							inputType = EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TYPE_TEXT_VARIATION_URI,
-							hint = key.defaultValue,
+							hint = defaultDomain,
 							validator = DomainValidator(),
 						),
 					)

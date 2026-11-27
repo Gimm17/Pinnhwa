@@ -90,9 +90,27 @@ interface MangaRepository {
 			}
 		}
 
+		@AnyThread
+		fun invalidate(source: MangaSource) {
+			val unwrapped = if (source is MangaSourceInfo) source.mangaSource else source
+			synchronized(cache) {
+				cache.remove(unwrapped)
+			}
+		}
+
+		private fun createParser(source: MangaParserSource) = when (source) {
+			MangaParserSource.IKIRU -> IkiruV1Parser(loaderContext)
+			MangaParserSource.SOULSCANS -> SoulScansV1Parser(loaderContext)
+			MangaParserSource.COSMIC_SCANS -> CosmicScansV1Parser(loaderContext)
+			MangaParserSource.SOFTKOMIK -> SoftkomikV2Parser(loaderContext)
+			MangaParserSource.MANHWAINDO -> ManhwaIndoV2Parser(loaderContext)
+			MangaParserSource.RYUKOMIK -> RyukomikV2Parser(loaderContext)
+			else -> loaderContext.newParserInstance(source)
+		}
+
 		private fun createRepository(source: MangaSource): MangaRepository? = when (source) {
 			is MangaParserSource -> ParserMangaRepository(
-				parser = loaderContext.newParserInstance(source),
+				parser = createParser(source),
 				cache = contentCache,
 				mirrorSwitcher = mirrorSwitcher,
 			)

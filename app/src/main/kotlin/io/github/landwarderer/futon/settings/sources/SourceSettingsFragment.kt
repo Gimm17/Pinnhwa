@@ -17,6 +17,7 @@ import io.github.landwarderer.futon.core.nav.AppRouter
 import io.github.landwarderer.futon.core.nav.router
 import io.github.landwarderer.futon.core.parser.EmptyMangaRepository
 import io.github.landwarderer.futon.core.parser.ParserMangaRepository
+import io.github.landwarderer.futon.core.parser.SourceDomainOverrides
 import io.github.landwarderer.futon.core.prefs.AppSettings
 import io.github.landwarderer.futon.core.prefs.SourceSettings
 import io.github.landwarderer.futon.core.ui.BasePreferenceFragment
@@ -58,6 +59,7 @@ class SourceSettingsFragment : BasePreferenceFragment(0), Preference.OnPreferenc
 			val authProvider = (viewModel.repository as? ParserMangaRepository)?.getAuthProvider()
 			isVisible = authProvider != null
 		}
+		findPreference<Preference>(SourceSettings.KEY_DOMAIN)?.onPreferenceChangeListener = this
 		findPreference<Preference>(SourceSettings.KEY_SLOWDOWN)?.isVisible = isValidSource
 		// The per-source opt-out only matters while automatic solving is enabled globally
 		findPreference<Preference>(SourceSettings.KEY_NO_AUTO_CAPTCHA)?.isEnabled = settings.isCaptchaAutoSolveEnabled
@@ -138,6 +140,15 @@ class SourceSettingsFragment : BasePreferenceFragment(0), Preference.OnPreferenc
 	override fun onPreferenceChange(preference: Preference, newValue: Any?): Boolean {
 		when (preference.key) {
 			KEY_ENABLE -> viewModel.setEnabled(newValue == true)
+			SourceSettings.KEY_DOMAIN -> {
+				val raw = newValue as? String ?: return false
+				val normalized = SourceDomainOverrides.normalizeDomain(raw)
+				if (normalized != raw) {
+					(preference as? EditTextPreference)?.text = normalized
+					return false
+				}
+				return true
+			}
 			else -> return false
 		}
 		return true

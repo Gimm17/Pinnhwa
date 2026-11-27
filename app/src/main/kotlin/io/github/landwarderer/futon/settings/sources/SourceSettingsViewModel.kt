@@ -31,7 +31,7 @@ import javax.inject.Inject
 @HiltViewModel
 class SourceSettingsViewModel @Inject constructor(
 	savedStateHandle: SavedStateHandle,
-	mangaRepositoryFactory: MangaRepository.Factory,
+	private val mangaRepositoryFactory: MangaRepository.Factory,
 	private val app: Application,
 	private val cookieJar: MutableCookieJar,
 	private val mangaSourcesRepository: MangaSourcesRepository,
@@ -81,6 +81,7 @@ class SourceSettingsViewModel @Inject constructor(
 		if (repository is CachingMangaRepository) {
 			if (key != SourceSettings.KEY_SLOWDOWN && key != SourceSettings.KEY_SORT_ORDER) {
 				repository.invalidateCache()
+				mangaRepositoryFactory.invalidate(source)
 			}
 		}
 		if (repository is ParserMangaRepository) {

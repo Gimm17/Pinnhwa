@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
+import io.github.landwarderer.futon.core.parser.SourceDomainOverrides
 import io.github.landwarderer.futon.core.util.ext.getEnumValue
 import io.github.landwarderer.futon.core.util.ext.putEnumValue
 import io.github.landwarderer.futon.core.util.ext.sanitizeHeaderValue
@@ -19,6 +20,7 @@ import java.io.File
 class SourceSettings(context: Context, source: MangaSource) : MangaSourceConfig {
 
 	private val appContext = context.applicationContext
+	private val sourceName = source.name
 
     private val prefs = context.getSharedPreferences(
         source.name.replace(File.separatorChar, '$'),
@@ -74,10 +76,17 @@ class SourceSettings(context: Context, source: MangaSource) : MangaSourceConfig 
 				.ifNullOrEmpty { key.defaultValue }
 				.sanitizeHeaderValue()
 
-			is ConfigKey.Domain -> prefs.getString(key.key, key.defaultValue)
-				?.trim()
-				?.takeIf { DomainValidator.isValidDomain(it) }
-				?: key.defaultValue
+			is ConfigKey.Domain -> {
+				val defaultDomain = SourceDomainOverrides.getDefaultDomain(sourceName, key.defaultValue)
+				val saved = prefs.getString(key.key, null)
+					?.let(SourceDomainOverrides::normalizeDomain)
+					?.takeIf { DomainValidator.isValidDomain(it) }
+				when {
+					saved == null -> defaultDomain
+					SourceDomainOverrides.isObsolete(sourceName, saved) -> defaultDomain
+					else -> saved
+				}
+			}
 
 			is ConfigKey.ShowSuspiciousContent -> prefs.getBoolean(key.key, key.defaultValue)
 			is ConfigKey.SplitByTranslations -> prefs.getBoolean(key.key, key.defaultValue)
@@ -89,7 +98,10 @@ class SourceSettings(context: Context, source: MangaSource) : MangaSourceConfig 
 
 	operator fun <T> set(key: ConfigKey<T>, value: T) = prefs.edit {
 		when (key) {
-			is ConfigKey.Domain -> putString(key.key, value as String?)
+			is ConfigKey.Domain -> {
+				val normalized = (value as String?)?.let(SourceDomainOverrides::normalizeDomain)
+				putString(key.key, normalized)
+			}
 			is ConfigKey.ShowSuspiciousContent -> putBoolean(key.key, value as Boolean)
 			is ConfigKey.UserAgent -> putString(key.key, (value as String?)?.sanitizeHeaderValue())
 			is ConfigKey.SplitByTranslations -> putBoolean(key.key, value as Boolean)
