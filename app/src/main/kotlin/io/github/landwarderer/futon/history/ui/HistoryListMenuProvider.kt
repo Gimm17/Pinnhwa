@@ -36,6 +36,11 @@ class HistoryListMenuProvider(
 				true
 			}
 
+			R.id.action_streak -> {
+				router.openAchievements()
+				true
+			}
+
 			R.id.action_stats -> {
 				router.openStatistic()
 				true

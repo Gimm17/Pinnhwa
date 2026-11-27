@@ -10,6 +10,13 @@
 		app:showAsAction="never" />
 
 	<item
+		android:id="@+id/action_streak"
+		android:icon="@drawable/ic_trophy"
+		android:orderInCategory="35"
+		android:title="@string/streak_and_achievements"
+		app:showAsAction="ifRoom" />
+
+	<item
 		android:id="@+id/action_stats"
 		android:orderInCategory="40"
 		android:title="@string/statistics"

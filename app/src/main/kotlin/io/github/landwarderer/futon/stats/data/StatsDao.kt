@@ -102,6 +102,9 @@ abstract class StatsDao {
 		query: SupportSQLiteQuery
 	): Map<@MapColumn("tag_name") String, @MapColumn("d") Long>
 
+	@Query("SELECT * FROM stats ORDER BY started_at")
+	abstract suspend fun findAllStats(): List<StatsEntity>
+
 	@Query("SELECT * FROM stats ORDER BY started_at LIMIT :limit OFFSET :offset")
 	protected abstract suspend fun findAll(offset: Int, limit: Int): List<StatsEntity>
 	fun dumpEnabled(): Flow<StatsEntity> = flow {
