@@ -1,6 +1,9 @@
 package io.github.landwarderer.futon.core.parser
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import okhttp3.Interceptor
 import okhttp3.Response
 import io.github.landwarderer.futon.core.cache.MemoryContentCache
@@ -8,6 +11,7 @@ import io.github.landwarderer.futon.core.exceptions.CloudFlareProtectedException
 import io.github.landwarderer.futon.core.exceptions.InteractiveActionRequiredException
 import io.github.landwarderer.futon.core.exceptions.ProxyConfigException
 import io.github.landwarderer.futon.core.prefs.SourceSettings
+import io.github.landwarderer.futon.core.util.ext.retryTransientServerError
 import org.koitharu.kotatsu.parsers.MangaParser
 import org.koitharu.kotatsu.parsers.MangaParserAuthProvider
 import org.koitharu.kotatsu.parsers.config.ConfigKey
@@ -22,7 +26,6 @@ import org.koitharu.kotatsu.parsers.model.MangaPage
 import org.koitharu.kotatsu.parsers.model.MangaParserSource
 import org.koitharu.kotatsu.parsers.model.SortOrder
 import org.koitharu.kotatsu.parsers.util.runCatchingCancellable
-import org.koitharu.kotatsu.parsers.util.suspendlazy.suspendLazy
 
 class ParserMangaRepository(
 	private val parser: MangaParser,
@@ -30,11 +33,10 @@ class ParserMangaRepository(
 	cache: MemoryContentCache,
 ) : CachingMangaRepository(cache), Interceptor {
 
-	private val filterOptionsLazy = suspendLazy(Dispatchers.IO) {
-		withMirrors {
-			parser.getFilterOptions()
-		}
-	}
+	private val filterOptionsMutex = Mutex()
+
+	@Volatile
+	private var cachedFilterOptions: MangaListFilterOptions? = null
 
 	override val source: MangaParserSource
 		get() = parser.source
@@ -58,7 +60,7 @@ class ParserMangaRepository(
 		}
 
 	val domains: Array<out String>
-		get() = parser.configKeyDomain.presetValues
+		get() = SourceDomainOverrides.getMirrors(source.name, parser.configKeyDomain.presetValues)
 
 	override fun intercept(chain: Interceptor.Chain): Response = parser.intercept(chain)
 
@@ -80,7 +82,26 @@ class ParserMangaRepository(
 		}
 	}
 
-	override suspend fun getFilterOptions(): MangaListFilterOptions = filterOptionsLazy.get()
+	override suspend fun getFilterOptions(): MangaListFilterOptions {
+		cachedFilterOptions?.let { return it }
+		return filterOptionsMutex.withLock {
+			cachedFilterOptions?.let { return@withLock it }
+			withContext(Dispatchers.IO) {
+				withMirrors {
+					parser.getFilterOptions()
+				}
+			}.also { options ->
+				if (options.availableTags.isNotEmpty()) {
+					cachedFilterOptions = options
+				}
+			}
+		}
+	}
+
+	override fun invalidateCache() {
+		cachedFilterOptions = null
+		super.invalidateCache()
+	}
 
 	suspend fun getFavicons(): Favicons = withMirrors {
 		parser.getFavicons()
@@ -101,7 +122,7 @@ class ParserMangaRepository(
 	}
 
 	fun getAvailableMirrors(): List<String> {
-		return parser.configKeyDomain.presetValues.toList()
+		return domains.toList()
 	}
 
 	fun isSlowdownEnabled(): Boolean {
@@ -111,14 +132,19 @@ class ParserMangaRepository(
 	fun getConfig() = parser.config as SourceSettings
 
 	private suspend fun <T : Any> withMirrors(block: suspend () -> T): T {
-		if (!mirrorSwitcher.isEnabled) {
-			return block()
+		val loadWithRetry: suspend () -> T = {
+			retryTransientServerError(maxRetries = 1, initialDelayMs = 600L) {
+				block()
+			}
 		}
-		val initialResult = runCatchingCancellable { block() }
+		if (!mirrorSwitcher.isEnabled) {
+			return loadWithRetry()
+		}
+		val initialResult = runCatchingCancellable { loadWithRetry() }
 		if (initialResult.isValidResult()) {
 			return initialResult.getOrThrow()
 		}
-		val newResult = mirrorSwitcher.trySwitchMirror(this, block)
+		val newResult = mirrorSwitcher.trySwitchMirror(this, loadWithRetry)
 		return newResult ?: initialResult.getOrThrow()
 	}
 

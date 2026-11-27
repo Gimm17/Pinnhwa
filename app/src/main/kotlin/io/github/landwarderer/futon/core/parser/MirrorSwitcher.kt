@@ -32,7 +32,7 @@ class MirrorSwitcher @Inject constructor(
 		}
 		val availableMirrors = repository.domains
 		val currentHost = repository.domain
-		if (availableMirrors.size <= 1 || currentHost !in availableMirrors) {
+		if (availableMirrors.isEmpty()) {
 			return null
 		}
 		mutex.withLock {
@@ -40,7 +40,7 @@ class MirrorSwitcher @Inject constructor(
 				return null
 			}
 			logd { "Looking for mirrors for ${source}..." }
-			findRedirect(repository)?.let { mirror ->
+			runCatchingCancellable { findRedirect(repository) }.getOrNull()?.let { mirror ->
 				repository.domain = mirror
 				runCatchingCancellable {
 					loader()?.takeIfValid()
@@ -49,13 +49,16 @@ class MirrorSwitcher @Inject constructor(
 					return it
 				}
 			}
-			for (mirror in availableMirrors) {
-				repository.domain = mirror
-				runCatchingCancellable {
-					loader()?.takeIfValid()
-				}.getOrNull()?.let {
-					logd { "Found mirror for $source: $mirror" }
-					return it
+			if (availableMirrors.size > 1) {
+				for (mirror in availableMirrors) {
+					if (mirror == currentHost) continue
+					repository.domain = mirror
+					runCatchingCancellable {
+						loader()?.takeIfValid()
+					}.getOrNull()?.let {
+						logd { "Found mirror for $source: $mirror" }
+						return it
+					}
 				}
 			}
 			repository.domain = currentHost // rollback

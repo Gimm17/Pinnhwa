@@ -64,7 +64,7 @@ abstract class CachingMangaRepository(
 		return cache.getDetails(source, manga.url)
 	}
 
-	fun invalidateCache() {
+	open fun invalidateCache() {
 		cache.clear(source)
 	}
 

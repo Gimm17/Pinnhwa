@@ -45,6 +45,7 @@ import io.github.landwarderer.futon.core.util.ext.lifecycleScope
 import io.github.landwarderer.futon.core.util.ext.mangaSourceExtra
 import io.github.landwarderer.futon.core.util.ext.printStackTraceDebug
 import io.github.landwarderer.futon.core.util.ext.ramAvailable
+import io.github.landwarderer.futon.core.util.ext.retryTransientServerError
 import io.github.landwarderer.futon.core.util.ext.toMimeType
 import io.github.landwarderer.futon.core.util.ext.use
 import io.github.landwarderer.futon.core.util.ext.withProgress
@@ -319,9 +320,13 @@ class PageLoader @Inject constructor(
 					downloadSlowdownDispatcher.delay(page.source)
 				}
 				val request = createPageRequest(pageUrl, page.source)
-				imageProxyInterceptor.interceptPageRequest(request, okHttp).ensureSuccess().use { response ->
-					response.requireBody().withProgress(progress).use {
-						cache.set(pageUrl, it.source(), it.contentType()?.toMimeType())
+				retryTransientServerError(
+					onRetry = { progress.value = PROGRESS_UNDEFINED },
+				) {
+					imageProxyInterceptor.interceptPageRequest(request, okHttp).ensureSuccess().use { response ->
+						response.requireBody().withProgress(progress).use {
+							cache.set(pageUrl, it.source(), it.contentType()?.toMimeType())
+						}
 					}
 				}.toUri()
 			}
