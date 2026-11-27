@@ -26,6 +26,7 @@ import coil3.request.allowHardware
 import coil3.request.lifecycle
 import coil3.size.Scale
 import dagger.hilt.android.AndroidEntryPoint
+import io.github.landwarderer.futon.BuildConfig
 import io.github.landwarderer.futon.R
 import io.github.landwarderer.futon.core.LocalizedAppContext
 import io.github.landwarderer.futon.core.db.MangaDatabase
@@ -307,10 +308,10 @@ class CaptchaHandler @Inject constructor(
 
 		private const val CHANNEL_ID = "captcha"
 		private const val TAG = CHANNEL_ID
-		private const val GROUP_CAPTCHA = "io.github.landwarderer.futon.CAPTCHA"
+		private const val GROUP_CAPTCHA = "${BuildConfig.APPLICATION_ID}.CAPTCHA"
 		private const val GROUP_NOTIFICATION_ID = 34
 		private const val SETTINGS_ACTION_CODE = 3
-		private const val ACTION_DISCARD = "io.github.landwarderer.futon.CAPTCHA_DISCARD"
+		private const val ACTION_DISCARD = "${BuildConfig.APPLICATION_ID}.CAPTCHA_DISCARD"
 		private const val SOLVED_BUFFER_CAPACITY = 8
 	}
 }

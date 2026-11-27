@@ -20,6 +20,7 @@ object ExternalExtensionLoaderSupport {
 		return packageName.contains(".extension") ||
 			packageName.startsWith("eu.kanade.tachiyomi.") ||
 			packageName.startsWith("org.keiyoushi.") ||
+			packageName.startsWith("io.github.pinnwha.extension.") ||
 			packageName.startsWith("io.github.landwarderer.futon.extension.")
 	}
 

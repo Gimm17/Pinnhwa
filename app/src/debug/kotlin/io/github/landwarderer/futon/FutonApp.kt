@@ -12,7 +12,7 @@ import io.github.landwarderer.futon.core.BaseApp
 class FutonApp : BaseApp() {
 
 	var isLeakCanaryEnabled: Boolean
-		get() = getDebugPreferences(this).getBoolean(KEY_LEAK_CANARY, true)
+		get() = getDebugPreferences(this).getBoolean(KEY_LEAK_CANARY, false)
 		set(value) {
 			getDebugPreferences(this).edit { putBoolean(KEY_LEAK_CANARY, value) }
 			configureLeakCanary()
@@ -31,11 +31,6 @@ class FutonApp : BaseApp() {
 	}
 
 	private fun enableStrictMode() {
-		val notifier = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-			StrictModeNotifier(this)
-		} else {
-			null
-		}
 		StrictMode.setThreadPolicy(
 			StrictMode.ThreadPolicy.Builder().apply {
 				detectNetwork()
@@ -45,9 +40,6 @@ class FutonApp : BaseApp() {
 				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) detectUnbufferedIo()
 				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) detectExplicitGc()
 				penaltyLog()
-				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && notifier != null) {
-					penaltyListener(notifier.executor, notifier)
-				}
 			}.build(),
 		)
 		StrictMode.setVmPolicy(
@@ -61,9 +53,6 @@ class FutonApp : BaseApp() {
 				}
 				detectFileUriExposure()
 				penaltyLog()
-				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && notifier != null) {
-					penaltyListener(notifier.executor, notifier)
-				}
 			}.build(),
 		)
 		FragmentStrictMode.defaultPolicy = FragmentStrictMode.Policy.Builder().apply {
@@ -74,9 +63,6 @@ class FutonApp : BaseApp() {
 			detectWrongNestedHierarchy()
 			detectFragmentReuse()
 			penaltyLog()
-			if (notifier != null) {
-				penaltyListener(notifier)
-			}
 		}.build()
 	}
 

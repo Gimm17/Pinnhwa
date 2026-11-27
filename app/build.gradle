@@ -26,7 +26,7 @@ android {
 	}
 
 	defaultConfig {
-		applicationId 'io.github.landwarderer.futon'
+		applicationId 'io.github.pinnwha.app'
 		minSdk = 23
 		targetSdk = 36
 		versionCode project.hasProperty('versionCode') ? project.property('versionCode').toInteger() : 90900

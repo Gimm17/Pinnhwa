@@ -120,6 +120,7 @@
 				<category android:name="android.intent.category.DEFAULT" />
 				<category android:name="android.intent.category.BROWSABLE" />
 
+				<data android:scheme="pinnwha" android:host="manga" />
 				<data android:scheme="futon" android:host="manga" />
 			</intent-filter>
 		</activity>
@@ -188,6 +189,7 @@
 				<category android:name="android.intent.category.DEFAULT" />
 				<category android:name="android.intent.category.BROWSABLE" />
 
+				<data android:scheme="pinnwha" android:host="about" />
 				<data android:scheme="futon" android:host="about" />
 			</intent-filter>
 			<intent-filter>
@@ -196,22 +198,7 @@
 				<category android:name="android.intent.category.DEFAULT" />
 				<category android:name="android.intent.category.BROWSABLE" />
 
-				<data android:scheme="futon" android:host="sync-settings" />
-			</intent-filter>
-			<intent-filter>
-				<action android:name="android.intent.action.VIEW" />
-
-				<category android:name="android.intent.category.DEFAULT" />
-				<category android:name="android.intent.category.BROWSABLE" />
-
-				<data android:scheme="futon" android:host="about" />
-			</intent-filter>
-			<intent-filter>
-				<action android:name="android.intent.action.VIEW" />
-
-				<category android:name="android.intent.category.DEFAULT" />
-				<category android:name="android.intent.category.BROWSABLE" />
-
+				<data android:scheme="pinnwha" android:host="sync-settings" />
 				<data android:scheme="futon" android:host="sync-settings" />
 			</intent-filter>
 		</activity>
@@ -330,6 +317,9 @@
 				<data android:scheme="mihon" android:host="add-repo" />
 				<data android:scheme="tachiyomi" android:host="extension-repo" />
 				<data android:scheme="tachiyomi" android:host="add-repo" />
+				<data android:scheme="pinnwha" android:host="extension-repo" />
+				<data android:scheme="pinnwha" android:host="extension-store" />
+				<data android:scheme="pinnwha" android:host="add-repo" />
 				<data android:scheme="futon" android:host="extension-repo" />
 				<data android:scheme="futon" android:host="extension-store" />
 				<data android:scheme="futon" android:host="add-repo" />
@@ -349,6 +339,13 @@
 		<activity
 			android:name="io.github.landwarderer.futon.stats.ui.StatsActivity"
 			android:label="@string/reading_stats" />
+		<activity
+			android:name="io.github.landwarderer.futon.stats.ui.achievements.AchievementsActivity"
+			android:label="@string/streak_and_achievements" />
+		<activity
+			android:name="io.github.landwarderer.futon.explore.ui.vibe.AiVibeDiscoveryActivity"
+			android:label="@string/ai_vibe_discovery"
+			android:windowSoftInputMode="adjustResize" />
 		<activity
 			android:name="io.github.landwarderer.futon.alternatives.ui.AlternativesActivity"
 			android:label="@string/alternatives" />
@@ -463,6 +460,11 @@
 		<service
 			android:name="io.github.landwarderer.futon.browser.AdListUpdateService"
 			android:exported="false" />
+		<service
+			android:name="io.github.landwarderer.futon.scrobbling.discord.service.DiscordPresenceService"
+			android:exported="false"
+			android:foregroundServiceType="dataSync"
+			android:stopWithTask="false" />
 
 		<provider
 			android:name="io.github.landwarderer.futon.search.ui.MangaSuggestionsProvider"
@@ -504,7 +506,7 @@
 			android:name="io.github.landwarderer.futon.core.exceptions.resolve.CaptchaHandler$DiscardReceiver"
 			android:exported="false">
 			<intent-filter>
-				<action android:name="org.koitharu.futon.CAPTCHA_DISCARD" />
+				<action android:name="${applicationId}.CAPTCHA_DISCARD" />
 			</intent-filter>
 		</receiver>
 		<receiver
