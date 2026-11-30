@@ -118,11 +118,25 @@ jobs:
           VERSION_CODE=$((MAJOR * 10000 + MINOR * 100 + PATCH))
           echo "version_code=$VERSION_CODE" >> $GITHUB_OUTPUT
 
+      - name: Check release signing secrets
+        id: keystore_check
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_FILE }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "has_keystore=false" >> $GITHUB_OUTPUT
+            echo "KEYSTORE_FILE secret is not configured; skipping CI APK build (manual release upload expected)."
+          else
+            echo "has_keystore=true" >> $GITHUB_OUTPUT
+          fi
+
       - name: Decode keystore
+        if: steps.keystore_check.outputs.has_keystore == 'true'
         run: |
           echo "${{ secrets.KEYSTORE_FILE }}" | base64 -d > keystore.jks
 
       - name: Notify Discord - Keystore Decoded
+        if: steps.keystore_check.outputs.has_keystore == 'true'
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_BUILD }}
         run: |
@@ -131,6 +145,7 @@ jobs:
           curl -s -H "Content-Type: application/json" -d "$payload" "$WEBHOOK" || true
 
       - name: Build release APK
+        if: steps.keystore_check.outputs.has_keystore == 'true'
         env:
           KEYSTORE_FILE: ${{ github.workspace }}/keystore.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -145,6 +160,7 @@ jobs:
             --no-build-cache --no-configuration-cache
 
       - name: Notify Discord - APK Build Complete
+        if: steps.keystore_check.outputs.has_keystore == 'true'
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_BUILD }}
         run: |
@@ -153,10 +169,11 @@ jobs:
           curl -s -H "Content-Type: application/json" -d "$payload" "$WEBHOOK" || true
 
       - name: Create Release
+        if: steps.keystore_check.outputs.has_keystore == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          name: Futon ${{ steps.version.outputs.version }}
+          name: Pinnhwa ${{ steps.version.outputs.version }}
           draft: false
           prerelease: false
           files: |
@@ -165,6 +182,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Notify Discord - Release Published
+        if: steps.keystore_check.outputs.has_keystore == 'true'
         env:
           WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_BUILD }}
           RELEASE_URL: https://github.com/${{ github.repository }}/releases/tag/${{ github.ref_name }}

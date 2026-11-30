@@ -18,6 +18,10 @@
 
 -keep class io.github.landwarderer.futon.settings.NotificationSettingsLegacyFragment
 -keep class io.github.landwarderer.futon.settings.about.changelog.ChangelogFragment
+-keep class io.github.landwarderer.futon.settings.ai.AiSettingsFragment
+-keep class io.github.landwarderer.futon.settings.discord.DiscordPreviewPreference
+-keep class io.github.landwarderer.futon.core.github.AppUpdateDialog
+-keep class io.github.landwarderer.futon.alternatives.ui.LibrarySourceFixSheet
 
 -keep class io.github.landwarderer.futon.core.exceptions.* { *; }
 -keep class io.github.landwarderer.futon.core.prefs.ScreenshotsPolicy { *; }
