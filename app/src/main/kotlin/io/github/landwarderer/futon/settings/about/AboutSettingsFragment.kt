@@ -13,9 +13,12 @@ import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import io.github.landwarderer.futon.BuildConfig
 import io.github.landwarderer.futon.R
+import io.github.landwarderer.futon.core.github.AppUpdateDialog
 import io.github.landwarderer.futon.core.nav.router
 import io.github.landwarderer.futon.core.prefs.AppSettings
 import io.github.landwarderer.futon.core.ui.BasePreferenceFragment
+import io.github.landwarderer.futon.core.util.ext.observe
+import io.github.landwarderer.futon.core.util.ext.observeEvent
 import nl.dionsegijn.konfetti.core.models.Shape
 import nl.dionsegijn.konfetti.xml.KonfettiView
 import nl.dionsegijn.konfetti.xml.image.DrawableImage
@@ -63,6 +66,25 @@ class AboutSettingsFragment : BasePreferenceFragment(R.string.about) {
 
 	override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 		super.onViewCreated(view, savedInstanceState)
+		viewModel.isCheckingUpdate.observe(viewLifecycleOwner) { checking ->
+			findPreference<Preference>(AppSettings.KEY_APP_UPDATE_CHECK)?.run {
+				isEnabled = !checking
+				setSummary(if (checking) R.string.update_checking else R.string.update_check_summary)
+			}
+		}
+		viewModel.onUpdateAvailable.observeEvent(viewLifecycleOwner) { version ->
+			AppUpdateDialog.show(childFragmentManager, version)
+		}
+		viewModel.onUpToDate.observeEvent(viewLifecycleOwner) {
+			Snackbar.make(
+				listView,
+				getString(R.string.update_up_to_date, BuildConfig.VERSION_NAME),
+				Snackbar.LENGTH_SHORT,
+			).show()
+		}
+		viewModel.onCheckFailed.observeEvent(viewLifecycleOwner) {
+			Snackbar.make(listView, R.string.update_check_failed, Snackbar.LENGTH_SHORT).show()
+		}
 	}
 
 	override fun onDestroyView() {
@@ -72,6 +94,11 @@ class AboutSettingsFragment : BasePreferenceFragment(R.string.about) {
 
 	override fun onPreferenceTreeClick(preference: Preference): Boolean {
 		return when (preference.key) {
+			AppSettings.KEY_APP_UPDATE_CHECK -> {
+				viewModel.checkForUpdates()
+				true
+			}
+
 			AppSettings.KEY_APP_VERSION -> {
 				versionClickCount++
 				if (versionClickCount == 8) {

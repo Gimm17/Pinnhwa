@@ -49,4 +49,15 @@ class VersionIdTest {
 		val version2 = VersionId(BuildConfig.VERSION_NAME)
 		assertTrue(version1 < version2)
 	}
+
+	@Test
+	fun testVersionPrefixParsing() {
+		val tagged = VersionId("v9.9.2")
+		val untagged = VersionId("9.9.1")
+		assertEquals(9, tagged.major)
+		assertEquals(9, tagged.minor)
+		assertEquals(2, tagged.build)
+		assertTrue(tagged > untagged)
+		assertEquals(0, compareValues(VersionId("V9.9.1"), untagged))
+	}
 }

@@ -40,6 +40,7 @@ import io.github.landwarderer.futon.R
 import io.github.landwarderer.futon.backups.ui.periodical.PeriodicalBackupService
 import io.github.landwarderer.futon.browser.AdListUpdateService
 import io.github.landwarderer.futon.core.exceptions.resolve.SnackbarErrorObserver
+import io.github.landwarderer.futon.core.github.AppUpdateDialog
 import io.github.landwarderer.futon.core.nav.router
 import io.github.landwarderer.futon.core.os.VoiceInputContract
 import io.github.landwarderer.futon.core.prefs.AppSettings
@@ -190,6 +191,9 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AppBarOwner, BottomNav
 					onboardingLauncher.launch(Intent(this@MainActivity, OnboardingActivity::class.java))
 				}
 				viewModel.onFirstStart.observeEvent(this@MainActivity) { router.showWelcomeSheet() }
+				viewModel.onAppUpdateAvailable.observeEvent(this@MainActivity) {
+					AppUpdateDialog.show(supportFragmentManager, it)
+				}
 				checkAndShowModeSwitcherSpotlight()
 				viewModel.isBottomNavPinned.observe(this@MainActivity, ::setNavbarPinned)
 				searchSuggestionViewModel.isIncognitoModeEnabled.observe(this@MainActivity, this@MainActivity::onIncognitoModeChanged)

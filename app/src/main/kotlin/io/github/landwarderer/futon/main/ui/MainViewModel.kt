@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.plus
 import io.github.landwarderer.futon.core.exceptions.EmptyHistoryException
+import io.github.landwarderer.futon.core.github.AppUpdateRepository
+import io.github.landwarderer.futon.core.github.AppVersion
 import io.github.landwarderer.futon.core.prefs.AppSettings
 import io.github.landwarderer.futon.core.prefs.observeAsFlow
 import io.github.landwarderer.futon.core.prefs.observeAsStateFlow
@@ -19,6 +21,7 @@ import io.github.landwarderer.futon.history.data.HistoryRepository
 import io.github.landwarderer.futon.main.domain.ReadingResumeEnabledUseCase
 import org.koitharu.kotatsu.parsers.model.Manga
 import io.github.landwarderer.futon.tracker.domain.TrackingRepository
+import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 
 @HiltViewModel
@@ -28,11 +31,13 @@ class MainViewModel @Inject constructor(
 	private val settings: AppSettings,
 	readingResumeEnabledUseCase: ReadingResumeEnabledUseCase,
 	private val sourcesRepository: MangaSourcesRepository,
+	private val appUpdateRepository: AppUpdateRepository,
 ) : BaseViewModel() {
 
 	val onOpenReader = MutableEventFlow<Manga>()
 	val onFirstStart = MutableEventFlow<Unit>()
 	val onShowOnboarding = MutableEventFlow<Unit>()
+	val onAppUpdateAvailable = MutableEventFlow<AppVersion>()
 
 	val isResumeEnabled = readingResumeEnabledUseCase()
 		.withErrorHandling()
@@ -75,10 +80,29 @@ class MainViewModel @Inject constructor(
 		launchJob(Dispatchers.IO) {
 			if (settings.onboardingVersion < AppSettings.CURRENT_ONBOARDING_VERSION) {
 				onShowOnboarding.call(Unit)
-			} else if (sourcesRepository.isSetupRequired()) {
-				onFirstStart.call(Unit)
+			} else {
+				if (sourcesRepository.isSetupRequired()) {
+					onFirstStart.call(Unit)
+				}
+				checkAppUpdate()
 			}
 		}
+	}
+
+	private suspend fun checkAppUpdate() {
+		if (!settings.isAppUpdateAutoCheckEnabled) return
+		val now = System.currentTimeMillis()
+		if (now - settings.appUpdateLastCheckTime < UPDATE_CHECK_INTERVAL_MS) return
+		settings.appUpdateLastCheckTime = now
+		val update = appUpdateRepository.fetchUpdate() ?: return
+		if (update.name == settings.appUpdateSnoozedVersion && now < settings.appUpdateSnoozeUntil) {
+			return
+		}
+		onAppUpdateAvailable.call(update)
+	}
+
+	companion object {
+		private val UPDATE_CHECK_INTERVAL_MS = TimeUnit.HOURS.toMillis(6)
 	}
 
 	fun onOnboardingFinished() {

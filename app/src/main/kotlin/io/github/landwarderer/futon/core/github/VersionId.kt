@@ -44,18 +44,20 @@ val VersionId.isStable: Boolean
 	get() = variantType.isEmpty()
 
 fun VersionId(versionName: String): VersionId {
-	if (versionName.startsWith('n', ignoreCase = true)) {
+	val trimmed = versionName.trim()
+	if (trimmed.startsWith('n', ignoreCase = true)) {
 		// Nightly build
 		return VersionId(
 			major = 0,
 			minor = 0,
-			build = versionName.digits().toIntOrNull() ?: 0,
+			build = trimmed.digits().toIntOrNull() ?: 0,
 			variantType = "n",
 			variantNumber = 0,
 		)
 	}
-	val parts = versionName.substringBeforeLast('-').split('.')
-	val variant = versionName.substringAfterLast('-', "")
+	val normalized = trimmed.removePrefix("v").removePrefix("V")
+	val parts = normalized.substringBeforeLast('-').split('.')
+	val variant = normalized.substringAfterLast('-', "")
 	return VersionId(
 		major = parts.getOrNull(0)?.toIntOrNull() ?: 0,
 		minor = parts.getOrNull(1)?.toIntOrNull() ?: 0,

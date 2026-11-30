@@ -826,6 +826,21 @@ class AppSettings internal constructor(
 		get() = prefs.getEnumValue(KEY_GITHUB_MIRROR, GitHubMirror.KEIYOUSHI)
 		set(value) = prefs.edit { putEnumValue(KEY_GITHUB_MIRROR, value) }
 
+	val isAppUpdateAutoCheckEnabled: Boolean
+		get() = prefs.getBoolean(KEY_APP_UPDATE_AUTO, true)
+
+	var appUpdateLastCheckTime: Long
+		get() = getLongCompat(KEY_APP_UPDATE_LAST_CHECK, 0L)
+		set(value) = prefs.edit { putLong(KEY_APP_UPDATE_LAST_CHECK, value) }
+
+	var appUpdateSnoozeUntil: Long
+		get() = getLongCompat(KEY_APP_UPDATE_SNOOZE_UNTIL, 0L)
+		set(value) = prefs.edit { putLong(KEY_APP_UPDATE_SNOOZE_UNTIL, value) }
+
+	var appUpdateSnoozedVersion: String?
+		get() = prefs.getString(KEY_APP_UPDATE_SNOOZED_VERSION, null)?.nullIfEmpty()
+		set(value) = prefs.edit { putString(KEY_APP_UPDATE_SNOOZED_VERSION, value) }
+
 	val isAutoLocalChaptersCleanupEnabled: Boolean
 		get() = prefs.getBoolean(KEY_CHAPTERS_CLEAR_AUTO, false)
 
@@ -1189,6 +1204,11 @@ class AppSettings internal constructor(
 		const val KEY_AI_RESET_USAGE = "ai_reset_usage"
 		const val KEY_CRASH_ANALYTICS_ENABLED = "crash_analytics_enabled"
 		const val KEY_GITHUB_MIRROR = "github_mirror"
+		const val KEY_APP_UPDATE_AUTO = "app_update_auto"
+		const val KEY_APP_UPDATE_CHECK = "app_update_check"
+		const val KEY_APP_UPDATE_LAST_CHECK = "app_update_last_check"
+		const val KEY_APP_UPDATE_SNOOZE_UNTIL = "app_update_snooze_until"
+		const val KEY_APP_UPDATE_SNOOZED_VERSION = "app_update_snoozed_version"
 
 		const val KEY_DOWNLOAD_OFF_PEAK_START = "download_off_peak_start"
 		const val KEY_DOWNLOAD_OFF_PEAK_END = "download_off_peak_end"

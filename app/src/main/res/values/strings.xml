@@ -1283,4 +1283,23 @@
     <string name="reason_no_chapters">No chapters</string>
     <string name="reason_load_failed">Load error</string>
     <string name="progress_chapters_fmt">%1$d%% read (%2$d ch)</string>
+
+    <!-- In-app GitHub Updater -->
+    <string name="update_available_title">Update available</string>
+    <string name="update_version_info_fmt">Version %1$s • %2$s</string>
+    <string name="update_no_changelog">Bug fixes and improvements.</string>
+    <string name="update_now">Update now</string>
+    <string name="update_later">Later</string>
+    <string name="update_open_github">GitHub</string>
+    <string name="update_downloading">Downloading update…</string>
+    <string name="update_downloading_progress">Downloading… %1$d%% (%2$s / %3$s)</string>
+    <string name="update_download_failed">Download failed: %1$s</string>
+    <string name="update_permission_required">Allow installing unknown apps for Pinnhwa, then tap Update now again.</string>
+    <string name="update_check_title">Check for updates</string>
+    <string name="update_check_summary">Check GitHub Releases for a newer version of Pinnhwa</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_up_to_date">You\'re already on the latest version (%1$s)</string>
+    <string name="update_check_failed">Failed to check for updates</string>
+    <string name="update_auto_check_title">Auto-check for updates</string>
+    <string name="update_auto_check_summary">Show a popup when a new Pinnhwa release is available</string>
 </resources>
